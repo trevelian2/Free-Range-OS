@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Free Range OS project" }],
+        "Id": "FreeRange",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Free Range"
+    }
+}

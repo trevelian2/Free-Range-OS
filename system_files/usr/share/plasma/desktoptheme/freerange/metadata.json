@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Free Range OS project" }],
+        "Description": "Dark green taskbar and menus. Based on Breeze Dark by the KDE VDG.",
+        "EnabledByDefault": true,
+        "Id": "freerange",
+        "License": "LGPL",
+        "Name": "Free Range",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "5.0"
+}
