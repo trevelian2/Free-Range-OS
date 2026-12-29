@@ -6,9 +6,6 @@ on:
   push:
     branches: [next]
     paths: ['installer/**', 'tests/install.py', '.github/workflows/test-installer.yml']
-  workflow_run:
-    workflows: ["3. Take pictures of a test version"]
-    types: [completed]
   workflow_dispatch:
 
 concurrency:
