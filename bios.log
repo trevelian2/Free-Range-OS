@@ -1,0 +1,3 @@
+install took 1098s
+sign-in after 37s
+done ['RTC_CHANGE', 'RESET', 'RESET', 'RTC_CHANGE', 'POWERDOWN']
