@@ -12,8 +12,12 @@ chmod 755 /usr/bin/freerange-{store,control} /usr/libexec/freerange-first-{apps,
 sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.freerange.desktop/' /etc/xdg/kdeglobals
 grep -q '^LookAndFeelPackage=org.freerange.desktop$' /etc/xdg/kdeglobals
 
-# Tools for our artwork, the store window's toolkit, and a web browser
-dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine firefox
+# Tools for our artwork, and the toolkit our store window uses
+dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine
+
+# A web browser. It needs a video helper that matches the one Bazzite has, from
+# sources Bazzite keeps switched off, so allow those for this one step.
+dnf5 -y install --enable-repo='fedora-multimedia*' --enable-repo=fedora-cisco-openh264 firefox
 
 # Icons, at every size
 for art in /ctx/art/*.svg; do
