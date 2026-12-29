@@ -44,7 +44,9 @@ for (var i = 0; i < all.length; i++) {
     all[i].writeConfig("Image", "file:///usr/share/wallpapers/FreeRange/");
     all[i].currentConfigGroup = ["General"];
     all[i].writeConfig("iconSize", 2);
-    all[i].writeConfig("sortMode", 0);
+    all[i].writeConfig("sortMode", 2);
+    all[i].writeConfig("sortDesc", false);
+    all[i].writeConfig("sortDirsFirst", false);
     all[i].writeConfig("arrangement", 1);
     all[i].writeConfig("alignment", 0);
     all[i].writeConfig("toolTips", false);

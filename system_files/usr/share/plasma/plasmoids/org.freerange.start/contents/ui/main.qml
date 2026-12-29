@@ -9,6 +9,9 @@ PlasmoidItem {
     id: start
 
     preferredRepresentation: compactRepresentation
+    // Never shown: the popup below is our own window. Plasma needs one to exist
+    // before it gives the taskbar button its size.
+    fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
     toolTipMainText: menu.visible ? "" : "Start"
     toolTipSubText: ""
 
@@ -93,6 +96,8 @@ PlasmoidItem {
         id: button
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80
+        implicitWidth: Layout.minimumWidth
+        implicitHeight: 44
         hoverEnabled: true
         Accessible.name: "Start"
         Accessible.role: Accessible.Button

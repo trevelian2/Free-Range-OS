@@ -149,7 +149,6 @@ Rectangle {
             font { family: root.face; pixelSize: 13 }
         }
         Rectangle {
-            visible: root.sessions.length > 1
             anchors.horizontalCenter: parent.horizontalCenter
             width: ways.implicitWidth + 28
             height: 34
@@ -172,6 +171,7 @@ Rectangle {
                     onGo: { root.session = modelData.index; password.grab() }
                 }
             }
+            MenuItem { width: 250; label: "Use a different account"; onGo: root.pick(people.count) }
         }
     }
     SequentialAnimation {

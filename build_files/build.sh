@@ -114,7 +114,33 @@ call org.kde.kclock.desktop      Clock      freerange-clock
 call org.kde.kweather.desktop    Weather    freerange-weather
 call org.kde.plasma-systemmonitor.desktop "Task Manager" freerange-tasks
 sed -i -e 's/^Exec=dolphin.*/Exec=freerange-files %u/' -e '/^DBusActivatable=/d' /usr/share/applications/org.kde.dolphin.desktop
-ls /usr/share/applications
+call org.kde.ark.desktop         "Zip Files"       org.kde.ark
+call org.kde.konsole.desktop     Terminal          utilities-terminal
+call org.kde.spectacle.desktop   Screenshot        org.kde.spectacle
+call org.kde.filelight.desktop   "Disk Space"      org.kde.filelight
+call org.gnome.DiskUtility.desktop "Disk Management" org.kde.partitionmanager
+call org.kde.plasma.emojier.desktop Emoji          preferences-desktop-emoticons
+call org.kde.kdeconnect.app.desktop "Phone Link"   kdeconnect
+call org.kde.okular.desktop      "PDF Reader"      org.kde.okular
+call org.kde.krdc.desktop        "Remote Desktop"  krdc
+call libreoffice-writer.desktop  Writer            libreoffice-writer
+call libreoffice-calc.desktop    Spreadsheets      libreoffice-calc
+call libreoffice-impress.desktop Presentations     libreoffice-impress
+
+# Tools for people who tinker stay installed but out of the menu
+for f in bbrew btop btrfs-assistant cardwire-gui nvtop discourse bazzite-documentation bazzite-steam-bpm \
+         com.gerbilsoft.rom-properties.rp-config input-remapper-gtk io.github.rfrench3.bazzite-updater waydroid-container-restart \
+         waydroid.app.install waydroid.market Waydroid webapp-manager yad-icon-browser org.kde.kjournaldbrowser org.kde.kdebugsettings \
+         org.kde.kinfocenter org.kde.kmenuedit org.kde.khelpcenter org.kde.kwalletmanager org.kde.krfb org.kde.krfb.virtualmonitor \
+         org.kde.knetattach org.kde.plasma-interactiveconsole org.kde.klipper org.kde.kfind org.kde.kfontview org.kde.kate orca \
+         org.kde.gwenview_importer org.kde.kcolorschemeeditor libreoffice-startcenter firewall-config org.kde.akonadi.configdialog \
+         org.freedesktop.IBus.Setup org.kde.kdeconnect.sms net.lutris.Lutris1 org.kde.vpnimport \
+         ibus-setup-{anthy,chewing,hangul,libbopomofo,libpinyin,m17n,tb,typing-booster}; do
+    f="/usr/share/applications/$f.desktop"
+    if [[ -f "$f" ]]; then
+        sed -i -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]$/s//&\nNoDisplay=true/' "$f"
+    fi
+done
 
 # Settings people coming from Windows expect. All can be changed in Settings.
 preset() {
@@ -144,6 +170,9 @@ preset kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae.v2
 preset kwinrc org.kde.kdecoration2 theme   __aurorae__svg__FreeRange
 preset kwinrc org.kde.kdecoration2 ButtonsOnLeft  M
 preset kwinrc org.kde.kdecoration2 ButtonsOnRight IAX
+preset kwinrc org.kde.kdecoration2 BorderSizeAuto false
+preset kwinrc org.kde.kdecoration2 BorderSize     None
+preset kdeglobals "Toolbar style" ToolButtonStyle IconOnly
 preset breezerc Common OutlineIntensity OutlineLow
 preset breezerc Style  MenuOpacity 100
 preset dolphinrc General ShowFullPathInTitlebar false
@@ -169,7 +198,8 @@ EOF
 
 # Icons on the desktop
 mkdir -p /etc/skel/Desktop
-ln -sf /usr/share/applications/freerange-pc.desktop /etc/skel/Desktop/1-computer.desktop
+sed /^NoDisplay=/d /usr/share/applications/freerange-pc.desktop > /etc/skel/Desktop/1-computer.desktop
+chmod 755 /etc/skel/Desktop/1-computer.desktop
 cat > "/etc/skel/Desktop/2-network.desktop" <<'EOF'
 [Desktop Entry]
 Type=Link

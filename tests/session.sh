@@ -7,21 +7,26 @@ dbus-update-activation-environment --all
 /usr/libexec/kactivitymanagerd & sleep 1
 kded6 & sleep 2
 /usr/libexec/freerange-first-login
+xdg-user-dirs-update
+plasma-apply-colorscheme FreeRange; plasma-apply-desktoptheme freerange
 plasmashell --no-respawn > /shots/plasmashell.log 2>&1 &
 shot desktop 14
 busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu
 shot start 4
 busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 1
-# the calendar: ask the clock to open the way a shortcut would
-busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s 'panels().forEach(p => p.widgets("org.freerange.clock").forEach(w => { w.globalShortcut = "Meta+Alt+C"; print(w.id + " " + w.type) }))'
-freerange-files > /shots/pc.log 2>&1 &
-shot pc 12
-kcmshell6 kcm_kscreen > /shots/kcm.log 2>&1 & shot settings 6
-pkill kcmshell6; pkill -f freerange-pc
+# the calendar: open it the way a shortcut would
+W=$(busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s 'panels().forEach(p => p.widgets("org.freerange.clock").forEach(w => { w.globalShortcut = "Meta+Alt+C"; print(w.id) }))' | tr -dc 0-9); sleep 2
+busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s "activate widget $W"
+shot calendar 3
+busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s "activate widget $W"
+export QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu"
+py() { /usr/bin/python3 -I -X faulthandler -c "import sys; sys.path[:0] = ['/usr/share/$1', '/usr/share/freerange']; import $2; sys.exit($2.main())"; }
+py freerange-pc pc > /shots/pc.log 2>&1 & shot pc 10; pkill -f freerange-pc
+kcmshell6 kcm_pulseaudio > /shots/kcm.log 2>&1 & shot settings 6; pkill kcmshell6
 dolphin "$HOME" > /shots/dolphin.log 2>&1 & shot files 6; pkill dolphin
-freerange-control > /shots/control.log 2>&1 & shot control 8; pkill -f freerange-control
-freerange-store > /shots/store.log 2>&1 & shot store 12; pkill -f freerange-store
+py freerange-control control > /shots/control.log 2>&1 & shot control 8; pkill -f freerange-control
+py freerange-store store > /shots/store.log 2>&1 & shot store 12; pkill -f freerange-store
 kwrite > /dev/null 2>&1 & shot kwrite 5; pkill kwrite
 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/freerange > /shots/sddm.log 2>&1 & shot signin 6
 pkill sddm-greeter
-echo finished
+cp "$HOME/.local/share/user-places.xbel" /shots/places.xml; cp "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" /shots/applets.txt; journalctl --version >/dev/null; echo finished

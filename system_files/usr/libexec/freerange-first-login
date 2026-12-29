@@ -1,18 +1,23 @@
 #!/usr/bin/python3 -I
-"""The first time someone signs in, name the PC icon after them: "Alex's PC"."""
+"""The first time someone signs in: name the PC icon after them ("Alex's PC") and
+put the desktop icons in order."""
 import os
 import pwd
 import re
+import time
 from pathlib import Path
 
-home = Path(os.environ.get("FR_HOME", Path.home()))
-shared = Path("/usr/share/applications/freerange-pc.desktop")
-mine = home / ".local/share/applications/freerange-pc.desktop"
-icon = home / "Desktop/1-computer.desktop"
+desk = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop"
 first = os.environ.get("FR_NAME", pwd.getpwuid(os.getuid()).pw_gecos).split(",")[0].split()
-if first and not mine.exists() and shared.exists():
-    mine.parent.mkdir(parents=True, exist_ok=True)
-    mine.write_text(re.sub(r"^Name=.*$", lambda _: f"Name={first[0]}'s PC", shared.read_text(), count=1, flags=re.M))
-    if icon.is_symlink():
-        icon.unlink()
-        icon.symlink_to(mine)
+icon = desk / "1-computer.desktop"
+if icon.exists():
+    text = icon.read_text()
+    if re.search(r"^Name=My PC$", text, re.M):
+        if first:
+            icon.write_text(re.sub(r"^Name=My PC$", lambda _: f"Name={first[0]}'s PC", text, flags=re.M))
+        # The desktop sorts by date, so new files always land after these
+        start = time.time() - 60
+        for i, name in enumerate(("1-computer", "2-network", "3-bin")):
+            f = desk / f"{name}.desktop"
+            if f.exists():
+                os.utime(f, (start + i, start + i))
