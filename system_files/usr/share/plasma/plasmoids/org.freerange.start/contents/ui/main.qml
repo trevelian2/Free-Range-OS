@@ -8,12 +8,9 @@ import org.kde.plasma.private.kicker as Kicker
 PlasmoidItem {
     id: start
 
-    preferredRepresentation: compactRepresentation
-    // Never shown: the popup below is our own window. Plasma needs one to exist
-    // before it gives the taskbar button its size.
-    fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
-    activationTogglesExpanded: false
-    onExpandedChanged: if (expanded) Qt.callLater(() => expanded = false)
+    // The button is the whole widget. The popup is our own window below, so Plasma
+    // must not add one of its own: it would open too and take the keyboard.
+    preferredRepresentation: fullRepresentation
     toolTipMainText: menu.visible ? "" : "Start"
     toolTipSubText: ""
 
@@ -93,7 +90,7 @@ PlasmoidItem {
         function onActivated() { start.toggle() }
     }
 
-    compactRepresentation: MouseArea {
+    fullRepresentation: MouseArea {
         id: button
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80

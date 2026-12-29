@@ -6,12 +6,9 @@ import org.kde.plasma.plasmoid
 PlasmoidItem {
     id: clock
 
-    preferredRepresentation: compactRepresentation
-    // Never shown: the popup below is our own window. Plasma needs one to exist
-    // before it gives the taskbar button its size.
-    fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
-    activationTogglesExpanded: false
-    onExpandedChanged: if (expanded) Qt.callLater(() => expanded = false)
+    // The button is the whole widget. The popup is our own window below, so Plasma
+    // must not add one of its own: it would open too and take the keyboard.
+    preferredRepresentation: fullRepresentation
     toolTipMainText: calendar.visible ? "" : Qt.formatDate(now, "dddd, MMMM d, yyyy")
     toolTipSubText: ""
 
@@ -32,7 +29,7 @@ PlasmoidItem {
         function onActivated() { calendar.visible ? calendar.close() : calendar.open() }
     }
 
-    compactRepresentation: MouseArea {
+    fullRepresentation: MouseArea {
         id: button
         Layout.minimumWidth: Math.ceil(Math.max(timeText.implicitWidth, dateText.implicitWidth)) + 18
         Layout.maximumWidth: Layout.minimumWidth
