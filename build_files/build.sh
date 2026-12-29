@@ -179,10 +179,11 @@ preset dolphinrc General ShowFullPathInTitlebar false
 preset dolphinrc General RememberOpenedTabs     false
 preset dolphinrc General ShowStatusBar          FullWidth
 preset dolphinrc IconsMode PreviewSize          64
+preset kwriterc General "Show welcome view for new window" false
 preset baloofilerc General "only basic indexing" true        # quicker first days
 
 # Window titles say what is open, under the names our menu uses
-python3 /ctx/names.py /usr/share/locale/en/LC_MESSAGES
+python3 /ctx/names.py "/usr/share/locale/en_US@names/LC_MESSAGES"
 
 # The store's list of apps, so its first visit doesn't wait for a download
 if curl -fsSL --retry 3 --max-time 120 https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz -o /tmp/apps.xml.gz; then

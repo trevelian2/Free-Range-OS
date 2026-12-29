@@ -13,6 +13,7 @@ PlasmoidItem {
     // before it gives the taskbar button its size.
     fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
     activationTogglesExpanded: false
+    onExpandedChanged: if (expanded) Qt.callLater(() => expanded = false)
     toolTipMainText: menu.visible ? "" : "Start"
     toolTipSubText: ""
 

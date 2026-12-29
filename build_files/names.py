@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 NAMES = {
-    "dolphin": ("Dolphin", "Files"), "kwrite": ("KWrite", "Notes"), "gwenview": ("Gwenview", "Photos"),
+    "dolphin": ("Dolphin", "Files"), "kate": ("KWrite", "Notes"), "gwenview": ("Gwenview", "Photos"),
     "okular": ("Okular", "PDF Reader"), "elisa": ("Elisa", "Music"), "kolourpaint": ("KolourPaint", "Paint"),
     "konsole": ("Konsole", "Terminal"), "kcalc": ("KCalc", "Calculator"), "ark": ("Ark", "Zip Files"),
     "kamoso": ("Kamoso", "Camera"), "filelight": ("Filelight", "Disk Space"), "kclock": ("KClock", "Clock"),
