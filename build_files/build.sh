@@ -6,7 +6,7 @@ set -ouex pipefail
 cp -avf "/ctx/system_files"/. /
 
 # GitHub uploads can lose the "this is a program" mark, so set it here
-chmod 755 /usr/bin/freerange-{store,control,pc} /usr/libexec/freerange-{first-login,set-picture}
+chmod 755 /usr/bin/freerange-{store,control,files} /usr/libexec/freerange-{first-login,set-picture}
 
 # Make our desktop the default for new users
 sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.freerange.desktop/' /etc/xdg/kdeglobals
@@ -21,7 +21,7 @@ dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webeng
 dnf5 -y install --enable-repo='fedora-multimedia*' --enable-repo=fedora-cisco-openh264 firefox
 
 # Everyday apps, built in so they work from the first minute with no download
-dnf5 -y install gwenview okular kcalc kolourpaint vlc thunderbird \
+dnf5 -y install gwenview okular kcalc kolourpaint vlc thunderbird elisa-player kamoso kclock kweather \
     libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-kf6
 
 # Icons, at every size
@@ -63,9 +63,11 @@ BROWSER=org.mozilla.firefox.desktop
 [[ -f "/usr/share/applications/$BROWSER" ]]
 LAYOUT=/usr/share/plasma/look-and-feel/org.freerange.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
 START=/usr/share/plasma/plasmoids/org.freerange.start/contents/config/main.xml
-sed -i "s/__BROWSER__/$BROWSER/" "$LAYOUT" "$START" /etc/xdg/mimeapps.list
+MAIL=net.thunderbird.Thunderbird.desktop
+[[ -f "/usr/share/applications/$MAIL" ]] || MAIL="$(basename "$(ls /usr/share/applications/*hunderbird*.desktop | head -1)")"
+sed -i -e "s/__BROWSER__/$BROWSER/" -e "s/__MAIL__/$MAIL/" "$LAYOUT" "$START" /etc/xdg/mimeapps.list
 sed -i "s/\"org.mozilla.firefox.desktop\"/\"$BROWSER\"/" /usr/share/freerange-store/picks.json
-if grep -q __BROWSER__ "$LAYOUT" "$START" /etc/xdg/mimeapps.list; then exit 1; fi
+if grep -qE "__(BROWSER|MAIL)__" "$LAYOUT" "$START" /etc/xdg/mimeapps.list; then exit 1; fi
 
 # One store out of the box. Bazaar stays as a backup: hidden from the menu until
 # someone picks it in the store's settings.
@@ -89,8 +91,30 @@ command -v kcmshell6
 command -v flatpak
 rm -rf /usr/share/freerange{,-store,-control,-pc}/__pycache__
 
-# "Files" is what people call it
-sed -i -e 's/^Name=.*/Name=Files/' -e '/^Name\[/d' -e 's/^GenericName=.*/GenericName=File Explorer/' -e '/^GenericName\[/d' /usr/share/applications/org.kde.dolphin.desktop
+# Call apps what they do. Their own names still work in search.
+call() {     # file, name, icon
+    local f="/usr/share/applications/$1" was
+    [[ -f "$f" ]] || { echo "NOTE: no $1 to rename"; return 0; }
+    was="$(sed -n 's/^Name=//p' "$f" | head -1)"
+    # Only the first section: the ones after it are the right-click choices
+    sed -i -e '1,/^\[Desktop Action/{/^\(Name\|GenericName\|Keywords\)\[/d;/^GenericName=/d;/^Icon=/d;s/^Name=.*/Name='"$2"'\nIcon='"$3"'\nGenericName='"$was"'/}' "$f"
+    grep -q '^Keywords=' "$f" || sed -i "0,/^GenericName=/s//Keywords=$was;\nGenericName=/" "$f"
+}
+call org.kde.dolphin.desktop     Files      org.kde.dolphin
+call "$BROWSER"                  Web        freerange-web
+call "$MAIL"                     Mail       freerange-mail
+call org.kde.gwenview.desktop    Photos     freerange-photos
+call org.kde.elisa.desktop       Music      freerange-music
+call vlc.desktop                 Videos     freerange-videos
+call org.kde.kwrite.desktop      Notes      freerange-notes
+call org.kde.kcalc.desktop       Calculator freerange-calculator
+call org.kde.kolourpaint.desktop Paint      freerange-paint
+call org.kde.kamoso.desktop      Camera     freerange-camera
+call org.kde.kclock.desktop      Clock      freerange-clock
+call org.kde.kweather.desktop    Weather    freerange-weather
+call org.kde.plasma-systemmonitor.desktop "Task Manager" freerange-tasks
+sed -i -e 's/^Exec=dolphin.*/Exec=freerange-files %u/' -e '/^DBusActivatable=/d' /usr/share/applications/org.kde.dolphin.desktop
+ls /usr/share/applications
 
 # Settings people coming from Windows expect. All can be changed in Settings.
 preset() {
@@ -185,6 +209,8 @@ gtk-update-icon-cache -f /usr/share/icons/FreeRange || true
 sed -i -e 's/^Theme=.*/Theme=freerange/' /usr/share/plymouth/plymouthd.defaults
 plymouth-set-default-theme freerange
 KERNEL="$(ls /usr/lib/modules | sort -V | tail -1)"
+mkdir -p "$(realpath -m /root)"
 DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$KERNEL" --reproducible --add fido2 -f "/usr/lib/modules/$KERNEL/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KERNEL/initramfs.img"
-lsinitrd "/usr/lib/modules/$KERNEL/initramfs.img" | grep -q themes/freerange/watermark.png
+lsinitrd "/usr/lib/modules/$KERNEL/initramfs.img" > /tmp/startup.txt
+grep -q themes/freerange/watermark.png /tmp/startup.txt

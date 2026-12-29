@@ -14,10 +14,10 @@ shot start 4
 busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 1
 # the calendar: ask the clock to open the way a shortcut would
 busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s 'panels().forEach(p => p.widgets("org.freerange.clock").forEach(w => { w.globalShortcut = "Meta+Alt+C"; print(w.id + " " + w.type) }))'
-time (freerange-pc > /shots/pc.log 2>&1 & for i in $(seq 60); do sleep .25; busctl --user list | grep -q nothing; done)
-shot pc 1
+freerange-files > /shots/pc.log 2>&1 &
+shot pc 12
 kcmshell6 kcm_kscreen > /shots/kcm.log 2>&1 & shot settings 6
-kill %4 2>/dev/null; pkill kcmshell6; pkill -f freerange-pc
+pkill kcmshell6; pkill -f freerange-pc
 dolphin "$HOME" > /shots/dolphin.log 2>&1 & shot files 6; pkill dolphin
 freerange-control > /shots/control.log 2>&1 & shot control 8; pkill -f freerange-control
 freerange-store > /shots/store.log 2>&1 & shot store 12; pkill -f freerange-store

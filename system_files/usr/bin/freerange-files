@@ -1,0 +1,4 @@
+#!/bin/sh
+# Files: a folder opens in the folder window, nothing opens the first page
+[ $# -gt 0 ] && exec dolphin "$@"
+exec /usr/bin/python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-pc", "/usr/share/freerange"]; import pc; sys.exit(pc.main())'

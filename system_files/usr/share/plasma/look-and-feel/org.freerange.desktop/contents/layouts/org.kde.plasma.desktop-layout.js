@@ -18,7 +18,8 @@ tasks.writeConfig("launchers", [
     "applications:org.kde.dolphin.desktop",
     "applications:__BROWSER__",
     "applications:freerange-store.desktop",
-    "applications:steam.desktop"
+    "applications:freerange-games.desktop",
+    "applications:__MAIL__"
 ]);
 tasks.writeConfig("iconSpacing", 1);
 
@@ -44,5 +45,7 @@ for (var i = 0; i < all.length; i++) {
     all[i].currentConfigGroup = ["General"];
     all[i].writeConfig("iconSize", 2);
     all[i].writeConfig("sortMode", 0);
+    all[i].writeConfig("arrangement", 1);
+    all[i].writeConfig("alignment", 0);
     all[i].writeConfig("toolTips", false);
 }

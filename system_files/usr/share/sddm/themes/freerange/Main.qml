@@ -14,8 +14,12 @@ Rectangle {
     readonly property bool other: chosen >= people.count
     property bool busy: false
     property string problem: ""
-    property bool powerOpen: false
+    property string open: ""         // which corner menu is showing
+    property bool large: false
+    property bool plain: false          // stronger contrast
+    readonly property real grow: large ? 1.3 : 1
     property int session: 0
+    property int normal: 0             // the everyday desktop
 
     function signIn() {
         const name = other ? otherName.text.trim() : people.itemAt(chosen).login
@@ -30,7 +34,7 @@ Rectangle {
         chosen = i
         problem = ""
         password.text = ""
-        powerOpen = false
+        open = ""
         other ? otherName.grab() : password.grab()
     }
 
@@ -52,7 +56,16 @@ Rectangle {
         Item {
             required property int index
             required property string name
-            Component.onCompleted: if (/plasma/i.test(name) && !/x11|big ?screen|mobile/i.test(name)) root.session = index
+            Component.onCompleted: if (/plasma/i.test(name) && !/x11|big ?screen|mobile/i.test(name)) { root.session = index; root.normal = index }
+        }
+    }
+    property var sessions: []
+    Repeater {
+        model: sessionModel
+        Item {
+            required property int index
+            required property string name
+            Component.onCompleted: root.sessions = [...root.sessions, { index: index, name: name }]
         }
     }
     // The people on this PC, as items we can ask
@@ -77,12 +90,15 @@ Rectangle {
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 260 } }
     }
-    MouseArea { anchors.fill: parent; onClicked: root.powerOpen = false }
+    Rectangle { anchors.fill: parent; color: "#000000"; opacity: root.plain ? 0.62 : 0 }
+    MouseArea { anchors.fill: parent; onClicked: root.open = "" }
 
     Column {
         id: middle
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round(root.height * 0.238)
+        scale: root.grow
+        transformOrigin: Item.Top
 
         Item {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -127,9 +143,35 @@ Rectangle {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             height: 20
+            visible: text !== ""
             text: root.problem || (keyboard.capsLock ? "Caps Lock is on" : "")
             color: "#ffffff"
             font { family: root.face; pixelSize: 13 }
+        }
+        Rectangle {
+            visible: root.sessions.length > 1
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: ways.implicitWidth + 28
+            height: 34
+            radius: 5
+            color: Qt.rgba(1, 1, 1, waysMouse.containsMouse || root.open === "ways" ? 0.12 : 0)
+            Text { id: ways; anchors.centerIn: parent; text: "Other ways to sign in"; color: "#ffffff"; font { family: root.face; pixelSize: 13 } }
+            MouseArea { id: waysMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.open = root.open === "ways" ? "" : "ways" }
+        }
+        CornerMenu {
+            visible: root.open === "ways"
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 260
+            Repeater {
+                model: root.sessions
+                MenuItem {
+                    required property var modelData
+                    width: 250
+                    label: modelData.index === root.normal ? "Desktop" : modelData.name
+                    path: root.session === modelData.index ? "M5 12.500L10 17.500L19 7.500" : ""
+                    onGo: { root.session = modelData.index; password.grab() }
+                }
+            }
         }
     }
     SequentialAnimation {
@@ -162,49 +204,79 @@ Rectangle {
         }
     }
 
-    // Power
-    Rectangle {
-        id: powerButton
+    // Network, accessibility and power
+    Row {
+        id: corner
         anchors { right: parent.right; bottom: parent.bottom; margins: 28 }
-        width: 44
-        height: 44
-        radius: 6
-        color: Qt.rgba(1, 1, 1, root.powerOpen ? 0.18 : powerMouse.containsMouse ? 0.12 : 0)
-        Glyph { anchors.centerIn: parent; width: 20; height: 20; path: "M12 3.500V12M7 6.500a8 8 0 1 0 10 0" }
-        MouseArea { id: powerMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.powerOpen = !root.powerOpen; Accessible.name: "Power"; Accessible.role: Accessible.Button }
+        spacing: 6
+        CornerButton { which: "network"; label: "Network"; path: network.online ? "M2.500 9a14 14 0 0 1 19 0M5.800 12.500a9 9 0 0 1 12.400 0M9 16a4.500 4.500 0 0 1 6 0M12 19.300h.01" : "M2.500 9a14 14 0 0 1 19 0M5.800 12.500a9 9 0 0 1 12.400 0M9 16a4.500 4.500 0 0 1 6 0M12 19.300h.01M4 4L20 20" }
+        CornerButton { which: "access"; label: "Accessibility"; path: "M12 3.200a1.600 1.600 0 1 0 0 3.200a1.600 1.600 0 1 0 0-3.200M4.500 8.500L10 10V14L8 20.500M19.500 8.500L14 10V14L16 20.500M10 10H14M10 14H14" }
+        CornerButton { which: "power"; label: "Power"; path: "M12 3.500V12M7 6.500a8 8 0 1 0 10 0" }
     }
-    Rectangle {
-        visible: root.powerOpen
-        anchors { right: powerButton.right; bottom: powerButton.top; bottomMargin: 8 }
+    CornerMenu {
+        visible: root.open === "network"
+        anchors { right: corner.right; bottom: corner.top; bottomMargin: 8 }
+        width: 230
+        Text { width: 220; height: 40; leftPadding: 14; verticalAlignment: Text.AlignVCenter; text: network.words; color: "#ffffff"; font { family: root.face; pixelSize: 14 } }
+    }
+    CornerMenu {
+        visible: root.open === "access"
+        anchors { right: corner.right; bottom: corner.top; bottomMargin: 8 }
+        width: 210
+        MenuItem { width: 200; label: "Larger text"; path: root.large ? "M5 12.500L10 17.500L19 7.500" : ""; stays: true; onGo: root.large = !root.large }
+        MenuItem { width: 200; label: "Darker background"; path: root.plain ? "M5 12.500L10 17.500L19 7.500" : ""; stays: true; onGo: root.plain = !root.plain }
+    }
+    CornerMenu {
+        visible: root.open === "power"
+        anchors { right: corner.right; bottom: corner.top; bottomMargin: 8 }
         width: 168
-        height: powerItems.height + 10
-        radius: 8
-        color: Qt.rgba(18 / 255, 38 / 255, 42 / 255, 0.97)
-        border.color: Qt.rgba(1, 1, 1, 0.12)
-        Column {
-            id: powerItems
-            x: 5
-            y: 5
-            PowerItem { visible: sddm.canSuspend; label: "Sleep"; path: "M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10Z"; onGo: sddm.suspend() }
-            PowerItem { label: "Shut down"; path: "M12 3.500V12M7 6.500a8 8 0 1 0 10 0"; onGo: sddm.powerOff() }
-            PowerItem { label: "Restart"; path: "M5 12a7 7 0 1 0 2.300-5.200M5 4V8H9"; onGo: sddm.reboot() }
-        }
+        MenuItem { visible: sddm.canSuspend; label: "Sleep"; path: "M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10Z"; onGo: sddm.suspend() }
+        MenuItem { label: "Shut down"; path: "M12 3.500V12M7 6.500a8 8 0 1 0 10 0"; onGo: sddm.powerOff() }
+        MenuItem { label: "Restart"; path: "M5 12a7 7 0 1 0 2.300-5.200M5 4V8H9"; onGo: sddm.reboot() }
+    }
+    // Kept separate so the screen still works if this part ever can't load
+    Loader {
+        id: network
+        source: "Network.qml"
+        readonly property bool online: item?.online ?? true
+        readonly property string words: item?.words ?? "Network"
     }
 
     Component.onCompleted: { chosen = Math.max(0, Math.min(userModel.lastIndex, people.count)); password.grab() }
 
-    component PowerItem: Rectangle {
+    component CornerButton: Rectangle {
+        id: cb
+        property string which
+        property string label
+        property string path
+        width: 44
+        height: 44
+        radius: 6
+        color: Qt.rgba(1, 1, 1, root.open === which ? 0.18 : cbMouse.containsMouse ? 0.12 : 0)
+        Glyph { anchors.centerIn: parent; width: 20; height: 20; path: cb.path }
+        MouseArea { id: cbMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.open = root.open === cb.which ? "" : cb.which; Accessible.name: cb.label; Accessible.role: Accessible.Button }
+    }
+    component CornerMenu: Rectangle {
+        default property alias rows: menuRows.data
+        height: menuRows.height + 10
+        radius: 8
+        color: Qt.rgba(18 / 255, 38 / 255, 42 / 255, 0.97)
+        border.color: Qt.rgba(1, 1, 1, 0.12)
+        Column { id: menuRows; x: 5; y: 5 }
+    }
+    component MenuItem: Rectangle {
         id: pi
         property string label
         property string path
+        property bool stays: false
         signal go
         width: 158
-        height: 44
+        height: 40
         radius: 5
         color: Qt.rgba(1, 1, 1, piMouse.containsMouse ? 0.12 : 0)
-        Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; path: pi.path }
-        Text { x: 44; anchors.verticalCenter: parent.verticalCenter; text: pi.label; color: "#ffffff"; font { family: root.face; pixelSize: 14 } }
-        MouseArea { id: piMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { root.powerOpen = false; pi.go() } }
+        Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; visible: pi.path; path: pi.path }
+        Text { x: 44; width: parent.width - 50; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter; textFormat: Text.PlainText; text: pi.label; color: "#ffffff"; font { family: root.face; pixelSize: 14 } }
+        MouseArea { id: piMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { if (!pi.stays) root.open = ""; pi.go() } }
     }
     component Face: Item {
         id: faceItem

@@ -6,7 +6,7 @@
   <group name="General">
     <entry name="groups" type="String">
       <label>Pinned apps, in named groups</label>
-      <default>[{"name": "Everyday", "apps": ["org.kde.dolphin.desktop", "__BROWSER__", "org.mozilla.thunderbird.desktop", "org.kde.gwenview.desktop", "vlc.desktop", "freerange-control.desktop"]}, {"name": "Play", "apps": ["steam.desktop", "freerange-store.desktop", "net.lutris.Lutris.desktop"]}]</default>
+      <default>[{"name": "Everyday", "apps": ["org.kde.dolphin.desktop", "__BROWSER__", "__MAIL__", "org.kde.gwenview.desktop", "org.kde.elisa.desktop", "freerange-control.desktop"]}, {"name": "Play", "apps": ["freerange-games.desktop", "freerange-store.desktop", "vlc.desktop"]}]</default>
     </entry>
     <entry name="pinsOnTop" type="Bool">
       <default>false</default>

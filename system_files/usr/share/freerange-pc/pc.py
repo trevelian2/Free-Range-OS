@@ -1,4 +1,4 @@
-"""My PC: your folders and drives, and nothing that belongs to the system."""
+"""Files, first page: your folders and drives, and nothing that belongs to the system."""
 import json
 import os
 import re
@@ -60,7 +60,7 @@ class Pc:
     CALLS = ("start", "open")
 
     def __init__(self, emit):
-        self.shown = {}
+        self.shown, self.finished = {}, False
 
     def call(self, name, args):
         if name not in self.CALLS:
@@ -84,10 +84,10 @@ class Pc:
                 raise ValueError("That drive couldn't be opened.")
             path = found[1]
         subprocess.Popen(["dolphin", "--new-window", path], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        self.finished = True        # the folder's window takes over from this one
 
 
 def main():
-    import pwd
     import window
-    first = pwd.getpwuid(os.getuid()).pw_gecos.split(",")[0].split()
-    return window.run("freerange-pc", f"{first[0]}'s PC" if first else "My PC", HERE / "index.html", Pc, size=(860, 560), smallest=(520, 380))
+    # Same taskbar button as the folder windows it opens
+    return window.run("freerange-files", "Home", HERE / "index.html", Pc, size=(860, 560), smallest=(520, 380), desktop="org.kde.dolphin")
