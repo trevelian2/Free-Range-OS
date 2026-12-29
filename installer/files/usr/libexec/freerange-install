@@ -21,6 +21,10 @@ MOUNT = Path("/run/freerange-os")
 ETC = b"system_u:object_r:etc_t:s0"
 
 
+# Putting files in place takes more writing than their size alone
+WHOLE = int(WHOLE * float(os.environ.get("FR_FACTOR", 3.05)))
+
+
 def tell(**what):
     print(json.dumps(what), flush=True)
 
@@ -38,7 +42,7 @@ def watch(disk, done):
     """Real progress: how much has reached the drive, out of the whole OS."""
     first, began, best = written(disk), time.monotonic(), 0.0
     noted = 0
-    while not done.wait(0.7):
+    while not done.wait(1.5):
         if time.monotonic() - noted > 10:
             noted = time.monotonic()
             busy = subprocess.run(["ps", "-eo", "pcpu,comm", "--sort=-pcpu", "--no-headers"], capture_output=True, text=True).stdout.split("\n")[:3]

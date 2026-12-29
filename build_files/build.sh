@@ -152,6 +152,8 @@ preset() {
     done
 }
 preset kcminputrc  Keyboard        NumLock        0              # Num Lock on
+preset ksplashrc   KSplash         Engine         KSplashQML
+preset ksplashrc   KSplash         Theme          org.freerange.desktop
 preset kdeglobals  KDE             SingleClick    false          # double-click opens
 preset kwinrc      Effect-overview BorderActivate 9              # no surprise in the top left corner
 preset ksmserverrc General         loginMode      emptySession   # start clean after a restart
@@ -199,6 +201,12 @@ assert len(apps) > 1000, len(apps)
 with gzip.open("/usr/share/freerange-store/apps.json.gz", "wt") as f: json.dump(apps, f)
 print("store apps:", len(apps))'
 fi
+
+# US English until someone picks another language, so dates and times look right
+echo LANG=en_US.UTF-8 > /etc/locale.conf
+
+# Steam opens when you open it, not on its own over a new desktop
+{ grep -rliE '^Exec=.*steam' /etc/xdg/autostart /etc/skel/.config/autostart 2>/dev/null || true; } | tee /dev/stderr | xargs -r rm -f
 
 # No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
 rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \

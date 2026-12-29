@@ -33,7 +33,7 @@ h1{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px
 dl{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;padding:4px 20px}dl div{display:flex;padding:13px 0;border-top:1px solid var(--line)}dl div:first-child{border:0}dt{width:150px;color:var(--soft)}dd{margin:0;font-weight:600;flex:1;min-width:0}
 .sure{margin-top:14px;border-radius:8px;background:#fdf1ec;border:1px solid #f3cfc2;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer}.sure input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--warn);flex-shrink:0}.sure b{display:block}.sure span span{color:#6d4536;font-size:13px}
 #work{margin:auto 0;display:flex;flex-direction:column;gap:10px}#pc{font-size:56px;line-height:64px;font-weight:600;letter-spacing:-2px}
-.rail{height:8px;border-radius:4px;background:#e4ebe9;overflow:hidden;margin:10px 0 4px}.rail i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#1b6f63,#3fb39b);transition:width .7s linear}
+.rail{height:8px;border-radius:4px;background:#e4ebe9;overflow:hidden;margin:10px 0 4px}.rail i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#1b6f63,#3fb39b)}
 .row{display:flex;justify-content:space-between;color:var(--soft)}
 pre{margin:12px 0 0;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:17px;white-space:pre-wrap;user-select:text;flex:1;min-height:0}
 @media (max-height:620px){main{padding:24px 32px 20px}.form{gap:10px}}
@@ -64,7 +64,7 @@ const zoneName=z=>{const p=z.replaceAll('_',' ').split('/');return p.slice(1).re
 function zones(){const groups={};for(const z of S.info.zones){const g=z.split('/')[0];(groups[g]??=[]).push(z)}return Object.entries(groups).map(([g,l])=>{const o=el('optgroup',{label:g});o.append(...l.sort((a,b)=>zoneName(a)<zoneName(b)?-1:1).map(z=>el('option',{value:z,selected:z===S.timezone},zoneName(z))));return o})}
 const field=(label,input)=>el('label',{},label,input);
 const PAGES=[
- ()=>[...title('Let\u2019s set up your PC','It takes about 10 minutes, and most of that is waiting. First, two quick things.'),
+ ()=>[...title('Let\u2019s set up your PC','It takes about 15 minutes, and most of that is waiting. First, two quick things.'),
   el('div',{class:'form'},
    field('Your keyboard',el('select',{id:'kb',onchange:e=>{S.keyboard=e.target.value;ask('keyboard',S.keyboard).catch(()=>{})}},...S.info.keyboards.map(([c,n])=>el('option',{value:c,selected:c===S.keyboard},n)))),
    field('Your time zone, by nearest big city',el('select',{id:'tz',onchange:e=>{S.timezone=e.target.value}},...zones())))],
@@ -95,7 +95,7 @@ function draw(focus=true){$('steps').replaceChildren(...STEPS.map((t,i)=>el('li'
  if(focus){const f=[null,'.drive input:checked','#name','#sure'][S.at];(f&&$('page').querySelector(f)||$('next')).focus()}}
 function paint(){const p=S.p;if(!p||!$('bar'))return;const n=Math.floor(p.percent||0);$('pc').textContent=n+'%';$('bar').firstChild.style.width=(p.percent||0)+'%';$('bar').setAttribute('aria-valuenow',n);
  $('what').textContent=p.step==='finish'?'Finishing touches':n<8?'Getting the drive ready':'Copying Free Range OS';
- const m=p.left?Math.ceil(p.left/60):0;$('left').textContent=p.step==='finish'?'Almost there':m>1?`About ${m} minutes left`:p.left?'Less than a minute left':'Working out how long this takes'}
+ const m=p.left?Math.ceil(p.left/60):0;$('left').textContent=p.step==='finish'?'Almost there':m>1?`About ${m} minutes left`:p.left?'Less than a minute left':n>85?'Almost there':'Working out how long this takes'}
 function progress(p){const before=S.p;S.p=p;if(S.at!==4)return;if(['done','failed'].includes(p.step)){draw();if(p.step==='failed')ask('log').then(t=>{$('log').textContent=t});return}if(!before||!$('bar'))draw(false);paint()}
 function next(){if(!can()||running())return;
  if(S.at===2&&S.pw!==S.pw2){say('The two passwords don\u2019t match. Type them again.');S.pw2='';$('pw2').value='';$('pw2').focus();buttons();return}

@@ -23,5 +23,5 @@ ButtonsOnLeft=M
 ButtonsOnRight=IAX
 
 [ksplashrc][KSplash]
-Engine=none
-Theme=None
+Engine=KSplashQML
+Theme=org.freerange.desktop

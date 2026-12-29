@@ -7,7 +7,7 @@ shot() { sleep "${2:-2}"; timeout 30 spectacle -b -n -f -o "/shots/$1.png"; echo
 dbus-update-activation-environment --all
 /usr/libexec/kactivitymanagerd & sleep 1
 kded6 & sleep 2
-/usr/libexec/freerange-first-login
+/usr/libexec/freerange-first-login &
 xdg-user-dirs-update
 plasma-apply-colorscheme FreeRange; plasma-apply-desktoptheme freerange
 plasmashell --no-respawn > /shots/plasmashell.log 2>&1 &

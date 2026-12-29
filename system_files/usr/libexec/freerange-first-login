@@ -4,6 +4,7 @@ put the desktop icons in order."""
 import os
 import pwd
 import re
+import subprocess
 import time
 from xml.sax.saxutils import quoteattr
 from pathlib import Path
@@ -57,3 +58,27 @@ if not done.exists():
 """)
     new.replace(places)
     done.touch()
+
+# Sound, network and battery by the clock. Everything else waits behind the arrow.
+TRAY = """
+panels().forEach(p => p.widgets("org.kde.plasma.systemtray").forEach(w => {
+    const inside = desktopById(w.readConfig("SystrayContainmentId"));
+    if (!inside) return;
+    inside.currentConfigGroup = ["General"];
+    inside.writeConfig("shownItems", ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]);
+    inside.writeConfig("hiddenItems", ["org.kde.plasma.brightness", "org.kde.plasma.clipboard", "org.kde.plasma.keyboardlayout",
+        "org.kde.plasma.devicenotifier", "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.cameraindicator",
+        "org.kde.plasma.manage-inputmethod", "org.kde.plasma.weather", "org.kde.plasma.bluetooth", "org.kde.kdeconnect"]);
+    print("done");
+}))
+"""
+tidy = home / ".local/share/freerange-tray"
+if not tidy.exists() and "FR_HOME" not in os.environ:
+    for _ in range(40):
+        r = subprocess.run(["busctl", "--user", "call", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
+                            "evaluateScript", "s", TRAY], capture_output=True, text=True)
+        if "done" in r.stdout:
+            tidy.parent.mkdir(parents=True, exist_ok=True)
+            tidy.touch()
+            break
+        time.sleep(1)

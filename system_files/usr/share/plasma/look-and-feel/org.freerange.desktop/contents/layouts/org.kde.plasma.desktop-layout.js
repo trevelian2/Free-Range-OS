@@ -25,14 +25,8 @@ tasks.writeConfig("iconSpacing", 1);
 
 panel.addWidget("org.kde.plasma.panelspacer");
 
-// Sound and network by the clock. Everything else waits behind the arrow.
-var tray = panel.addWidget("org.kde.plasma.systemtray");
-var inside = desktopById(tray.readConfig("SystrayContainmentId"));
-if (inside) {
-    inside.currentConfigGroup = ["General"];
-    inside.writeConfig("shownItems", ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]);
-    inside.writeConfig("hiddenItems", ["org.kde.plasma.brightness", "org.kde.plasma.clipboard", "org.kde.plasma.keyboardlayout", "org.kde.plasma.devicenotifier", "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod", "org.kde.plasma.weather"]);
-}
+// Which icons show here is set by freerange-first-login: the tray isn't ready yet
+panel.addWidget("org.kde.plasma.systemtray");
 
 panel.addWidget("org.freerange.clock");
 

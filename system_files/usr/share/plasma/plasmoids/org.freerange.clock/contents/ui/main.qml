@@ -57,7 +57,7 @@ PlasmoidItem {
         id: calendar
         property bool justClosed: false
         flags: Qt.WindowStaysOnTopHint
-        type: PlasmaCore.Dialog.PopupMenu
+        type: PlasmaCore.Dialog.AppletPopup   // the kind that may take the keyboard
         location: Plasmoid.location
         hideOnWindowDeactivate: true
         backgroundHints: PlasmaCore.Dialog.NoBackground
