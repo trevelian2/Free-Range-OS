@@ -60,27 +60,24 @@ if not done.exists():
     done.touch()
 
 # Sound, network and battery by the clock. Everything else waits behind the arrow.
-TRAY = """
-panels().forEach(p => p.widgets("org.kde.plasma.systemtray").forEach(w => {
-    const old = w.readConfig("SystrayContainmentId");
-    const inside = (old && desktopById(old)) || desktopById(w.id);
-    if (!inside) { print("tray " + w.id + " has no settings, " + old); return; }
-    inside.currentConfigGroup = ["General"];
-    inside.writeConfig("shownItems", ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]);
-    inside.writeConfig("hiddenItems", ["org.kde.plasma.brightness", "org.kde.plasma.clipboard", "org.kde.plasma.keyboardlayout",
-        "org.kde.plasma.devicenotifier", "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.cameraindicator",
-        "org.kde.plasma.manage-inputmethod", "org.kde.plasma.weather", "org.kde.plasma.bluetooth", "org.kde.kdeconnect"]);
-    print("done");
-}))
-"""
-tidy = home / ".local/share/freerange-tray"
+# Plasma has no switch for this from outside, so set it in the file the taskbar
+# just made and have it read that again, once, while the first sign-in is loading.
+HIDE = ["org.kde.plasma.brightness", "org.kde.plasma.clipboard", "org.kde.plasma.keyboardlayout", "org.kde.plasma.devicenotifier",
+        "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod",
+        "org.kde.plasma.weather", "org.kde.plasma.bluetooth", "org.kde.kdeconnect"]
+SHOW = ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]
+tidy, conf = home / ".local/share/freerange-tray", home / ".config/plasma-org.kde.plasma.desktop-appletsrc"
 if not tidy.exists() and "FR_HOME" not in os.environ:
-    for _ in range(40):
-        r = subprocess.run(["busctl", "--user", "call", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
-                            "evaluateScript", "s", TRAY], capture_output=True, text=True)
-        print(r.stdout.strip(), r.stderr.strip())
-        if "done" in r.stdout:
-            tidy.parent.mkdir(parents=True, exist_ok=True)
-            tidy.touch()
-            break
-        time.sleep(1)
+    for _ in range(60):
+        time.sleep(.5)
+        text = conf.read_text() if conf.exists() else ""
+        tray = re.search(r"^\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\]\n(?:[^\[].*\n)*plugin=org\.kde\.plasma\.systemtray$", text, re.M)
+        if not tray or f"[Containments][{tray[1]}][Applets][{tray[2]}][General]" not in text:
+            continue
+        for key, items in (("hiddenItems", HIDE), ("shownItems", SHOW)):
+            subprocess.run(["kwriteconfig6", "--file", str(conf), "--group", "Containments", "--group", tray[1], "--group", "Applets",
+                            "--group", tray[2], "--group", "General", "--key", key, ",".join(items)])
+        tidy.parent.mkdir(parents=True, exist_ok=True)
+        tidy.touch()
+        subprocess.run(["systemctl", "--user", "try-restart", "plasma-plasmashell.service"])
+        break
