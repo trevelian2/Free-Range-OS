@@ -1,0 +1,192 @@
+{
+ "builtin": {
+  "com.valvesoftware.Steam": "steam.desktop",
+  "org.mozilla.firefox": "org.mozilla.firefox.desktop",
+  "net.lutris.Lutris": "net.lutris.Lutris.desktop"
+ },
+ "rows": [
+  {
+   "title": "Popular apps",
+   "apps": [
+    "com.google.Chrome",
+    "com.discordapp.Discord",
+    "com.spotify.Client",
+    "org.videolan.VLC",
+    "org.libreoffice.LibreOffice",
+    "com.obsproject.Studio",
+    "us.zoom.Zoom",
+    "org.gimp.GIMP"
+   ]
+  },
+  {
+   "title": "For gamers",
+   "apps": [
+    "com.valvesoftware.Steam",
+    "com.heroicgameslauncher.hgl",
+    "org.prismlauncher.PrismLauncher",
+    "net.lutris.Lutris"
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "group": "Everyday",
+   "apps": [
+    [
+     "Google Chrome",
+     "com.google.Chrome",
+     "same"
+    ],
+    [
+     "Microsoft Edge",
+     "com.microsoft.Edge",
+     "same"
+    ],
+    [
+     "Microsoft Office",
+     "org.libreoffice.LibreOffice",
+     "close"
+    ],
+    [
+     "Outlook",
+     "org.mozilla.Thunderbird",
+     "close"
+    ],
+    [
+     "Adobe Reader",
+     "org.kde.okular",
+     "close"
+    ],
+    [
+     "Dropbox",
+     "com.dropbox.Client",
+     "same"
+    ],
+    [
+     "Paint",
+     "org.kde.kolourpaint",
+     "close"
+    ]
+   ]
+  },
+  {
+   "group": "Chat and calls",
+   "apps": [
+    [
+     "Discord",
+     "com.discordapp.Discord",
+     "same"
+    ],
+    [
+     "Zoom",
+     "us.zoom.Zoom",
+     "same"
+    ],
+    [
+     "Slack",
+     "com.slack.Slack",
+     "same"
+    ],
+    [
+     "Microsoft Teams",
+     "com.github.IsmaelMartinez.teams_for_linux",
+     "close"
+    ],
+    [
+     "Telegram",
+     "org.telegram.desktop",
+     "same"
+    ],
+    [
+     "Signal",
+     "org.signal.Signal",
+     "same"
+    ]
+   ]
+  },
+  {
+   "group": "Music, photos and video",
+   "apps": [
+    [
+     "Spotify",
+     "com.spotify.Client",
+     "same"
+    ],
+    [
+     "VLC",
+     "org.videolan.VLC",
+     "same"
+    ],
+    [
+     "iTunes",
+     "org.strawberrymusicplayer.strawberry",
+     "close"
+    ],
+    [
+     "Photoshop",
+     "org.gimp.GIMP",
+     "close"
+    ],
+    [
+     "Premiere Pro",
+     "org.kde.kdenlive",
+     "close"
+    ],
+    [
+     "OBS Studio",
+     "com.obsproject.Studio",
+     "same"
+    ],
+    [
+     "Audacity",
+     "org.audacityteam.Audacity",
+     "same"
+    ]
+   ]
+  },
+  {
+   "group": "Games",
+   "apps": [
+    [
+     "Steam",
+     "com.valvesoftware.Steam",
+     "same"
+    ],
+    [
+     "Epic Games and GOG",
+     "com.heroicgameslauncher.hgl",
+     "close"
+    ],
+    [
+     "Battle.net",
+     "net.lutris.Lutris",
+     "close"
+    ],
+    [
+     "Minecraft",
+     "org.prismlauncher.PrismLauncher",
+     "close"
+    ],
+    [
+     "Roblox",
+     "org.vinegarhq.Sober",
+     "close"
+    ]
+   ]
+  }
+ ],
+ "hide": [
+  "io.github.kolunmi.Bazaar",
+  "org.kde.dolphin",
+  "org.kde.kate",
+  "org.kde.kwrite",
+  "org.kde.ark",
+  "org.kde.konsole",
+  "org.kde.kfind",
+  "org.kde.filelight",
+  "org.kde.krdc",
+  "org.kde.kwalletmanager",
+  "org.kde.kwalletmanager5",
+  "org.kde.discover"
+ ]
+}

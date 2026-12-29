@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Accessibility",
+  "icon": "access",
+  "group": "Look and feel",
+  "hint": "Bigger text, sticky keys, screen reader",
+  "open": [
+   "page:kcm_access"
+  ],
+  "words": "ease of access contrast magnifier narrator"
+ },
+ {
+  "name": "Bluetooth",
+  "icon": "bluetooth",
+  "group": "Hardware and sound",
+  "hint": "Connect headphones, controllers and phones",
+  "open": [
+   "page:kcm_bluetooth"
+  ],
+  "words": "wireless pair headset"
+ },
+ {
+  "name": "Color Management",
+  "icon": "color",
+  "group": "Hardware and sound",
+  "hint": "Color profiles for screens and printers",
+  "open": [
+   "page:kcm_colord"
+  ],
+  "words": "icc calibration"
+ },
+ {
+  "name": "Colors and Themes",
+  "icon": "paint",
+  "group": "Look and feel",
+  "hint": "Light or dark, and the overall style",
+  "open": [
+   "page:kcm_lookandfeel",
+   "page:kcm_colors"
+  ],
+  "words": "personalization dark mode theme accent"
+ },
+ {
+  "name": "Date and Time",
+  "icon": "clock",
+  "group": "Clock and region",
+  "hint": "Set the clock and time zone",
+  "open": [
+   "page:kcm_clock"
+  ],
+  "words": "timezone"
+ },
+ {
+  "name": "Default Programs",
+  "icon": "defaults",
+  "group": "Programs",
+  "hint": "Choose what opens web pages, mail and more",
+  "open": [
+   "page:kcm_componentchooser"
+  ],
+  "words": "browser default apps"
+ },
+ {
+  "name": "Disk Management",
+  "icon": "disk",
+  "group": "System and security",
+  "hint": "Format drives and change partitions",
+  "open": [
+   "app:org.kde.partitionmanager"
+  ],
+  "words": "format partition drive usb"
+ },
+ {
+  "name": "Disk Space",
+  "icon": "space",
+  "group": "System and security",
+  "hint": "See what is filling up your drives",
+  "open": [
+   "app:org.kde.filelight"
+  ],
+  "words": "storage cleanup full"
+ },
+ {
+  "name": "Display",
+  "icon": "display",
+  "group": "Hardware and sound",
+  "hint": "Screen size, scale, refresh rate, monitors",
+  "open": [
+   "page:kcm_kscreen"
+  ],
+  "words": "resolution monitor hz hdr scaling dpi text size"
+ },
+ {
+  "name": "Drawing Tablet",
+  "icon": "tablet",
+  "group": "Hardware and sound",
+  "hint": "Pen and tablet buttons",
+  "open": [
+   "page:kcm_tablet"
+  ],
+  "words": "wacom stylus pen"
+ },
+ {
+  "name": "File Types",
+  "icon": "types",
+  "group": "Programs",
+  "hint": "Choose which app opens each kind of file",
+  "open": [
+   "page:kcm_filetypes"
+  ],
+  "words": "file associations extension"
+ },
+ {
+  "name": "Firewall",
+  "icon": "firewall",
+  "group": "System and security",
+  "hint": "Control what can reach this PC",
+  "open": [
+   "page:kcm_firewall"
+  ],
+  "words": "security ports defender"
+ },
+ {
+  "name": "Fonts",
+  "icon": "fonts",
+  "group": "Look and feel",
+  "hint": "Text size and style",
+  "open": [
+   "page:kcm_fonts"
+  ],
+  "words": "typeface text size"
+ },
+ {
+  "name": "Game Controllers",
+  "icon": "games",
+  "group": "Hardware and sound",
+  "hint": "Test buttons and sticks",
+  "open": [
+   "page:kcm_gamecontroller"
+  ],
+  "words": "gamepad joystick xbox playstation"
+ },
+ {
+  "name": "Keyboard",
+  "icon": "keyboard",
+  "group": "Hardware and sound",
+  "hint": "Layout, repeat speed, Num Lock",
+  "open": [
+   "page:kcm_keyboard"
+  ],
+  "words": "language layout typing"
+ },
+ {
+  "name": "Keyboard Shortcuts",
+  "icon": "keys",
+  "group": "Hardware and sound",
+  "hint": "See and change key combinations",
+  "open": [
+   "page:kcm_keys"
+  ],
+  "words": "hotkeys"
+ },
+ {
+  "name": "Lock Screen",
+  "icon": "lock",
+  "group": "System and security",
+  "hint": "When the PC locks, and how it looks",
+  "open": [
+   "page:kcm_screenlocker"
+  ],
+  "words": "screen saver password timeout"
+ },
+ {
+  "name": "Mouse",
+  "icon": "mouse",
+  "group": "Hardware and sound",
+  "hint": "Pointer speed, buttons, scrolling",
+  "open": [
+   "page:kcm_mouse"
+  ],
+  "words": "acceleration sensitivity"
+ },
+ {
+  "name": "Mouse Pointer",
+  "icon": "pointer",
+  "group": "Look and feel",
+  "hint": "Pointer size and style",
+  "open": [
+   "page:kcm_cursortheme"
+  ],
+  "words": "cursor"
+ },
+ {
+  "name": "Network",
+  "icon": "network",
+  "group": "Network and internet",
+  "hint": "Wi-Fi, wired and VPN",
+  "open": [
+   "page:kcm_networkmanagement"
+  ],
+  "words": "wifi internet ethernet vpn ip dns wireless adapter"
+ },
+ {
+  "name": "Night Light",
+  "icon": "night",
+  "group": "Hardware and sound",
+  "hint": "Warmer colors in the evening",
+  "open": [
+   "page:kcm_nightlight",
+   "page:kcm_nighttime",
+   "page:kcm_nightcolor"
+  ],
+  "words": "blue light"
+ },
+ {
+  "name": "Notifications",
+  "icon": "bell",
+  "group": "Look and feel",
+  "hint": "Which apps can interrupt you",
+  "open": [
+   "page:kcm_notifications"
+  ],
+  "words": "do not disturb alerts popups"
+ },
+ {
+  "name": "Online Accounts",
+  "icon": "accounts",
+  "group": "Accounts",
+  "hint": "Google, Nextcloud and others",
+  "open": [
+   "page:kcm_kaccounts"
+  ],
+  "words": "sign in sync"
+ },
+ {
+  "name": "Power Options",
+  "icon": "power",
+  "group": "Hardware and sound",
+  "hint": "Sleep, screen off, battery",
+  "open": [
+   "page:kcm_powerdevilprofilesconfig",
+   "page:kcm_mobile_power"
+  ],
+  "words": "energy hibernate sleep battery lid"
+ },
+ {
+  "name": "Printers",
+  "icon": "printer",
+  "group": "Hardware and sound",
+  "hint": "Add or fix a printer",
+  "open": [
+   "page:kcm_printer_manager"
+  ],
+  "words": "devices scanner print queue"
+ },
+ {
+  "name": "Programs",
+  "icon": "programs",
+  "group": "Programs",
+  "hint": "Open or remove your apps",
+  "open": [
+   "store:library"
+  ],
+  "words": "uninstall add remove features apps"
+ },
+ {
+  "name": "Region and Language",
+  "icon": "region",
+  "group": "Clock and region",
+  "hint": "Language, currency and date style",
+  "open": [
+   "page:kcm_regionandlang"
+  ],
+  "words": "locale translate format"
+ },
+ {
+  "name": "Search",
+  "icon": "search",
+  "group": "System and security",
+  "hint": "What search looks through",
+  "open": [
+   "page:kcm_plasmasearch",
+   "page:kcm_baloofile"
+  ],
+  "words": "indexing"
+ },
+ {
+  "name": "Sound",
+  "icon": "sound",
+  "group": "Hardware and sound",
+  "hint": "Speakers, microphone and volume",
+  "open": [
+   "page:kcm_pulseaudio"
+  ],
+  "words": "audio volume headphones mic playback recording"
+ },
+ {
+  "name": "Startup Apps",
+  "icon": "startup",
+  "group": "Programs",
+  "hint": "What opens when you sign in",
+  "open": [
+   "page:kcm_autostart"
+  ],
+  "words": "autostart boot"
+ },
+ {
+  "name": "System",
+  "icon": "system",
+  "group": "System and security",
+  "hint": "About this PC: processor, memory, version",
+  "open": [
+   "page:kcm_about-distro"
+  ],
+  "words": "about specs ram cpu info version"
+ },
+ {
+  "name": "Task Manager",
+  "icon": "tasks",
+  "group": "System and security",
+  "hint": "See what is running and close stuck apps",
+  "open": [
+   "app:org.kde.plasma-systemmonitor"
+  ],
+  "words": "processes cpu memory kill performance"
+ },
+ {
+  "name": "Touchpad",
+  "icon": "touchpad",
+  "group": "Hardware and sound",
+  "hint": "Tapping, scrolling and gestures",
+  "open": [
+   "page:kcm_touchpad"
+  ],
+  "words": "trackpad laptop"
+ },
+ {
+  "name": "Touchscreen",
+  "icon": "touch",
+  "group": "Hardware and sound",
+  "hint": "Touch input",
+  "open": [
+   "page:kcm_touchscreen"
+  ],
+  "words": "touch"
+ },
+ {
+  "name": "Updates",
+  "icon": "updates",
+  "group": "System and security",
+  "hint": "App updates. The system updates by itself",
+  "open": [
+   "store:updates"
+  ],
+  "words": "windows update upgrade patch"
+ },
+ {
+  "name": "User Accounts",
+  "icon": "user",
+  "group": "Accounts",
+  "hint": "Names, pictures and passwords",
+  "open": [
+   "page:kcm_users"
+  ],
+  "words": "password profile picture family add user admin"
+ },
+ {
+  "name": "Wallpaper",
+  "icon": "photos",
+  "group": "Look and feel",
+  "hint": "Change the desktop background",
+  "open": [
+   "page:kcm_wallpaper"
+  ],
+  "words": "background desktop picture personalization"
+ }
+]

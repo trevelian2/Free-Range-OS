@@ -1,0 +1,13 @@
+[Unit]
+Description=Free Range OS: download the everyday apps
+Wants=network-online.target
+After=network-online.target bazzite-flatpak-manager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/freerange-first-apps
+Restart=on-failure
+RestartSec=3min
+Nice=15
+IOSchedulingClass=idle

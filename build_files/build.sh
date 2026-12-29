@@ -5,18 +5,127 @@ set -ouex pipefail
 # Copy our files (theme, wallpaper, icons, desktop layout) into the OS
 cp -avf "/ctx/system_files"/. /
 
-WALL=/usr/share/wallpapers/FreeRange/contents/images/3840x2160.png
+# GitHub uploads can lose the "this is a program" mark, so set it here
+chmod 755 /usr/bin/freerange-{store,control} /usr/libexec/freerange-first-{apps,login}
 
 # Make our desktop the default for new users
 sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.freerange.desktop/' /etc/xdg/kdeglobals
 grep -q '^LookAndFeelPackage=org.freerange.desktop$' /etc/xdg/kdeglobals
 
-# Same wallpaper on the sign-in and lock screens
-for f in /usr/lib/plasmalogin/defaults.conf /etc/xdg/kscreenlockerrc; do
-    if [[ -f "$f" ]]; then
-        sed -i -E "s#^(Preview)?Image=.*#\\1Image=${WALL}#" "$f"
-    fi
+# Tools for our artwork, the store window's toolkit, and a web browser
+dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine firefox
+
+# Icons, at every size
+for art in /ctx/art/*.svg; do
+    for s in 16 22 24 32 48 64 128 256 512; do
+        d="/usr/share/icons/hicolor/${s}x${s}/apps"
+        mkdir -p "$d"
+        rsvg-convert -w "$s" -h "$s" "$art" -o "$d/$(basename "$art" .svg).png"
+    done
 done
+mkdir -p /usr/share/pixmaps
+rsvg-convert -w 256 -h 256 /ctx/art/freerange-menu.svg -o /usr/share/pixmaps/freerange-logo.png
+rm -f /usr/share/icons/hicolor/scalable/apps/freerange-menu.svg
+
+# Wallpaper, sign-in picture and store banner, painted by our own script
+python3 /ctx/wallpaper.py /tmp/art
+WALLS=/usr/share/wallpapers/FreeRange
+rm -f "$WALLS"/contents/images/* "$WALLS/login.png"
+install -Dm644 /tmp/art/wallpaper.jpg "$WALLS/contents/images/3840x2160.jpg"
+install -Dm644 /tmp/art/login.jpg "$WALLS/login.jpg"
+install -Dm644 /tmp/art/small.jpg /usr/share/freerange-store/hero.jpg
+
+# Sign-in and lock screens
+sed -i -E "s#^(Preview)?Image=.*#\\1Image=file://$WALLS/login.jpg#" /usr/lib/plasmalogin/defaults.conf
+grep -q "^Image=file://$WALLS/login.jpg$" /usr/lib/plasmalogin/defaults.conf
+if [[ -f /etc/xdg/kscreenlockerrc ]]; then
+    sed -i -E "s#^(Preview)?Image=.*#\\1Image=$WALLS/contents/images/3840x2160.jpg#" /etc/xdg/kscreenlockerrc
+fi
+
+# The browser's file name differs between versions, so fill in the real one
+BROWSER=org.mozilla.firefox.desktop
+[[ -f "/usr/share/applications/$BROWSER" ]] || BROWSER=firefox.desktop
+[[ -f "/usr/share/applications/$BROWSER" ]]
+LAYOUT=/usr/share/plasma/look-and-feel/org.freerange.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
+sed -i "s/__BROWSER__/$BROWSER/" "$LAYOUT" /etc/xdg/mimeapps.list
+sed -i "s/\"org.mozilla.firefox.desktop\"/\"$BROWSER\"/" /usr/share/freerange-store/picks.json
+if grep -q __BROWSER__ "$LAYOUT" /etc/xdg/mimeapps.list; then exit 1; fi
+
+# One store out of the box. Bazaar stays as a backup: hidden from the menu until
+# someone picks it in the store's settings.
+BAZAAR=/usr/share/applications/io.github.kolunmi.Bazaar.desktop
+if [[ -f "$BAZAAR" ]]; then
+    sed -i -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]$/s//&\nNoDisplay=true/' "$BAZAAR"
+fi
+if [[ -f /usr/share/ublue-os/bazaar/content.yaml ]]; then
+    cp /usr/share/freerange/bazaar-content.yaml /usr/share/ublue-os/bazaar/content.yaml
+fi
+# Our Control Panel is the way into settings. KDE's own is still there, behind
+# its "Advanced settings" button, but not in the menu.
+SETTINGS=/usr/share/applications/systemsettings.desktop
+if [[ -f "$SETTINGS" ]]; then
+    sed -i -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]$/s//&\nNoDisplay=true/' "$SETTINGS"
+fi
+
+# Stop the build here if the store or the Control Panel can't start
+python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-store", "/usr/share/freerange-control", "/usr/share/freerange"]; import window, backend, store, control'
+command -v kcmshell6
+command -v flatpak
+rm -rf /usr/share/freerange{,-store,-control}/__pycache__
+
+# Everyday apps (photos, PDF, video, office, mail) download by themselves
+systemctl enable freerange-first-apps.timer
+
+# Settings people coming from Windows expect. All can be changed in Settings.
+preset() {
+    for dir in /etc/xdg /usr/share/kde-settings/kde-profile/default/xdg; do
+        kwriteconfig6 --file "$dir/$1" --group "$2" --key "$3" "$4"
+    done
+}
+preset kcminputrc  Keyboard        NumLock        0              # Num Lock on
+preset kdeglobals  KDE             SingleClick    false          # double-click opens
+preset kwinrc      Effect-overview BorderActivate 9              # no surprise in the top left corner
+preset ksmserverrc General         loginMode      emptySession   # start clean after a restart
+
+# No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
+rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \
+      /etc/xdg/autostart/bazzite-portal-agent.desktop \
+      /etc/xdg/autostart/bazzite-announcement.desktop
+{ grep -rliE '^(Name=Bazzite Portal|Exec=.*(yafti|bazzite-portal))' /usr/share/applications || true; } | while read -r f; do
+    sed -i -e '/^NoDisplay=/d' -e 's/^\[Desktop Entry\]$/&\nNoDisplay=true/' "$f"
+done
+
+# What the menu shows first
+cat > /usr/share/kde-settings/kde-profile/default/xdg/kicker-extra-favoritesrc <<EOF
+[General]
+Prepend=$BROWSER;org.kde.dolphin.desktop;freerange-store.desktop;steam.desktop;freerange-control.desktop;
+IgnoreDefaults=true
+EOF
+
+# Icons on the desktop
+mkdir -p /etc/skel/Desktop
+cat > "/etc/skel/Desktop/1-computer.desktop" <<'EOF'
+[Desktop Entry]
+Type=Link
+Name=My PC
+Icon=freerange-computer
+URL[$e]=file://$HOME
+EOF
+cat > "/etc/skel/Desktop/2-network.desktop" <<'EOF'
+[Desktop Entry]
+Type=Link
+Name=Network
+Icon=freerange-network
+URL=remote:/
+EOF
+cat > "/etc/skel/Desktop/3-bin.desktop" <<'EOF'
+[Desktop Entry]
+Type=Link
+Name=Trash
+Icon=freerange-bin-full
+EmptyIcon=freerange-bin
+URL=trash:/
+EOF
 
 # Ctrl+Shift+Esc opens the task manager, as it does in Windows
 for f in /usr/share/applications/org.kde.plasma-systemmonitor.desktop \

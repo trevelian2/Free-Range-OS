@@ -24,3 +24,9 @@ This is an untested early prototype: **run it in a virtual machine, not on a PC 
 ## Credits
 
 Based on Bazzite and the Universal Blue image template (Apache 2.0). Color files are adapted from KDE's Breeze (LGPL). Not affiliated with Bazzite, Universal Blue, KDE, Fedora or Microsoft.
+
+## Notice
+
+Free Range OS is an independent project. It is not connected to or approved by
+Microsoft or any other company. Windows and the app names mentioned here belong
+to their owners and are used only to say what they are.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Control Panel
+GenericName=Settings
+Comment=Change your PC's settings
+Exec=freerange-control
+Icon=freerange-control
+Categories=Settings;System;
+Keywords=settings;options;preferences;display;sound;network;printer;mouse;configure;
+StartupNotify=true
+StartupWMClass=freerange-control

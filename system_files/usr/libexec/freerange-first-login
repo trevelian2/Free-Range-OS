@@ -1,0 +1,13 @@
+#!/usr/bin/python3 -I
+"""The first time someone signs in, name the PC icon after them: "Alex's PC"."""
+import os
+import pwd
+import re
+from pathlib import Path
+
+icon = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop" / "1-computer.desktop"
+first = os.environ.get("FR_NAME", pwd.getpwuid(os.getuid()).pw_gecos).split(",")[0].split()
+if icon.exists() and first:
+    text = icon.read_text()
+    # Only while it still has the name we gave it
+    icon.write_text(re.sub(r"^Name=My PC$", lambda _: f"Name={first[0]}'s PC", text, flags=re.M))

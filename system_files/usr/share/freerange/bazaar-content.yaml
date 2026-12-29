@@ -1,0 +1,22 @@
+# Front page of the backup store (Bazaar). Same picks as the Free Range Store.
+rows:
+  - section:
+      title:
+        en: "Popular apps"
+      appids:
+        list:
+          - com.google.Chrome
+          - com.discordapp.Discord
+          - com.spotify.Client
+          - org.videolan.VLC
+          - org.libreoffice.LibreOffice
+          - com.obsproject.Studio
+          - us.zoom.Zoom
+          - org.gimp.GIMP
+  - section:
+      title:
+        en: "For gamers"
+      appids:
+        list:
+          - com.heroicgameslauncher.hgl
+          - org.prismlauncher.PrismLauncher

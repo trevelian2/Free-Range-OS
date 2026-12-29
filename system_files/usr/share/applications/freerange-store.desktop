@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+GenericName=App Store
+Comment=Get apps and games
+Exec=freerange-store %u
+Icon=freerange-store
+Categories=System;PackageManager;
+Keywords=app;apps;install;download;store;games;uninstall;remove;program;
+MimeType=x-scheme-handler/appstream;x-scheme-handler/flatpak+https;application/vnd.flatpak.ref;
+StartupNotify=true
+StartupWMClass=freerange-store

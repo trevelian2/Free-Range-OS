@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Free Range OS first sign-in
+Exec=/usr/libexec/freerange-first-login
+OnlyShowIn=KDE;
+NoDisplay=true

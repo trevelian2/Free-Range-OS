@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: https: data:; style-src 'unsafe-inline'; script-src 'nonce-freerange'">
+<title>Free Range Store</title>
+<style>
+:root{--ink:#16211f;--soft:#55625f;--line:#e1e7e6;--green:#1b6f63;--deep:#124c44;--tint:#e3eeeb;--card:#fff;--page:#fff;--side:#f6f8f8;--hover:#eef2f1;--panel:#f0f5f4;--warn:#7a4a00;--warnbg:#fdf1d8}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4f2;--soft:#a9bab6;--line:#2c4046;--green:#2a8a7b;--deep:#9fe0d2;--tint:#24443f;--card:#1b2f35;--page:#17292e;--side:#122227;--hover:#22383e;--panel:#1b2f35;--warn:#ffd894;--warnbg:#3b3018}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--side);color:var(--ink);font:14px/20px Inter,"Noto Sans",sans-serif;user-select:none;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:default;border:0;background:none}
+:focus-visible{outline:2px solid #e9b04a;outline-offset:2px}
+h1,h2,p{margin:0}
+h2{font-size:18px;line-height:24px;font-weight:600}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{height:56px;flex-shrink:0;display:grid;grid-template-columns:1fr minmax(240px,520px) 1fr;align-items:center;padding:0 18px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:13px;white-space:nowrap}.brand svg{width:24px;height:24px}
+.search{height:36px;border:1px solid var(--line);border-radius:6px;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--soft)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-size:13px}.search input::placeholder{color:var(--soft)}
+.search:focus-within{border-color:var(--green)}
+.body{flex:1;min-height:0;display:flex}
+nav{width:80px;flex-shrink:0;padding:4px 8px 14px;display:flex;flex-direction:column;gap:4px}
+nav button{position:relative;height:58px;border-radius:6px;font-size:11px;font-weight:500;line-height:14px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+nav button:hover{background:var(--hover)}nav button[aria-current]{background:var(--tint);color:var(--deep);font-weight:600}
+nav .gap{flex:1}
+.count{position:absolute;right:10px;top:5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:10px;line-height:16px;text-align:center}
+main{flex:1;min-width:0;overflow-y:auto;background:var(--page);border:1px solid var(--line);border-width:1px 0 0 1px;border-radius:10px 0 0 0;padding:28px 40px 40px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.top{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.hero{min-height:280px;border-radius:10px;padding:32px 36px;color:#fff;background:linear-gradient(90deg,rgba(6,26,30,.80),rgba(6,26,30,.38) 55%,rgba(6,26,30,0)),url(hero.jpg) center/cover #1c4a4d;display:flex;flex-direction:column;align-items:flex-start}
+.hero small{font-size:13px;font-weight:500;color:#dbe9e6}.hero h1{margin-top:8px;max-width:440px;font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.6px}
+.hero p{margin-top:10px;max-width:400px;line-height:21px;color:#e4efed}
+.hero button{margin-top:20px;height:36px;border-radius:5px;background:#fff;color:#16211f;font-weight:600;padding:0 20px}.hero button:hover{background:#e6efed}
+.trust{border-radius:10px;padding:26px 28px;background:var(--panel);display:flex;flex-direction:column;gap:16px}
+.fact{display:flex;gap:12px;font-size:13px;line-height:19px;color:var(--soft)}.fact b{display:block;font-weight:600;color:var(--ink)}.fact svg{color:var(--green)}
+section{display:flex;flex-direction:column;gap:14px}
+.head{display:flex;align-items:center;gap:12px}.head h2{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px;display:flex;align-items:center;gap:13px;min-width:0}
+.card:hover{background:var(--hover)}
+.card .hit{position:absolute;inset:0;border-radius:8px}
+.card>div:not(.icon){flex:1;min-width:0}
+.icon{width:48px;height:48px;flex-shrink:0;border-radius:10px;object-fit:contain}
+.letter{background:#3b5a62;color:#fff;font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.by{display:flex;align-items:center;gap:4px;font-size:12px;line-height:17px;color:var(--soft);min-width:0}.by span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.by svg{color:var(--green)}
+.act{position:relative;height:32px;min-width:66px;border-radius:5px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600;padding:0 12px;overflow:hidden;flex-shrink:0;white-space:nowrap}
+.act:hover{filter:brightness(1.1)}
+.act.quiet{background:none;border-color:var(--line);color:var(--ink)}.act.quiet:hover{background:var(--hover);filter:none}
+.act.busy{background:var(--tint);border-color:var(--tint);color:var(--deep)}
+.act.busy i{position:absolute;left:0;top:0;bottom:0;background:rgba(42,138,123,.28);transition:width .3s}.act.busy span{position:relative}
+.act.big{height:38px;min-width:120px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{height:32px;border-radius:16px;border:1px solid var(--line);padding:0 14px;font-size:13px}.chips button:hover{background:var(--hover)}.chips button[aria-pressed=true]{background:var(--tint);border-color:var(--tint);color:var(--deep);font-weight:600}
+.back{align-self:flex-start;height:32px;margin-left:-8px;padding:0 10px 0 6px;border-radius:5px;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}.back:hover{background:var(--hover)}
+.apphead{display:flex;align-items:center;gap:22px}.apphead .icon{width:96px;height:96px;border-radius:18px;font-size:38px}
+.apphead h1{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}.apphead .by{font-size:13px;line-height:20px;margin-top:2px}.apphead p{margin-top:6px;color:var(--soft)}
+.acts{display:flex;gap:10px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}.shots img{height:260px;max-width:90%;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:start}
+.about{max-width:680px;line-height:22px;display:flex;flex-direction:column;gap:10px;user-select:text}.about .li{padding-left:18px;position:relative}.about .li:before{content:"";position:absolute;left:5px;top:9px;width:4px;height:4px;border-radius:2px;background:var(--soft)}
+.box{border-radius:10px;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:13px}.box h2{font-size:14px;line-height:20px}
+.row{display:flex;justify-content:space-between;gap:16px;color:var(--soft)}.row b{font-weight:500;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.linky{color:var(--deep);padding:0;text-align:left;font-size:13px;font-weight:500}.linky:hover{text-decoration:underline}
+.note{border-radius:8px;background:var(--warnbg);color:var(--warn);padding:12px 16px;font-size:13px}
+.empty{color:var(--soft);padding:8px 0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-align:left;width:100%;max-width:640px}.opt:hover{background:var(--hover)}
+.dot{width:18px;height:18px;border-radius:9px;border:2px solid var(--soft);flex-shrink:0}.opt[aria-checked=true] .dot{border:6px solid var(--green)}
+.opt span b{display:block;font-weight:600}.opt span{color:var(--soft);font-size:13px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:520px;border-radius:8px;background:#14242a;color:#fff;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.apphead>div:nth-of-type(2),.apphead>div:not(.icon):not(.acts){flex:1;min-width:0}.side{display:flex;flex-direction:column;gap:12px}
+.tag{font-size:12px;color:var(--soft)}
+@media (max-width:1020px){.top,.cols{grid-template-columns:1fr}main{padding:22px 24px 32px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="kD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5da"></stop><stop offset="1" stop-color="#1c9c86"></stop></linearGradient><linearGradient id="kE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"></stop><stop offset="1" stop-color="#f2952f"></stop></linearGradient></defs><path d="M5 35L17.500 14.500L27 30" fill="none" stroke="url(#kD)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24.500 21L30.500 13L43 35" fill="none" stroke="url(#kE)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Free Range Store</div><label class="search"><svg class="i" viewBox="0 0 24 24" width="16" height="16"><path d="M10.500 4.500a6 6 0 1 0 0 12a6 6 0 1 0 0-12M15 15L20 20"/></svg><input id="q" type="search" aria-label="Search the store" placeholder="Search apps and games" spellcheck="false"></label><span></span></header>
+<div class="body"><nav id="nav" aria-label="Store sections"></nav><main id="main" tabindex="-1"></main></div>
+<div id="toast" role="status"></div>
+<script nonce="freerange">
+'use strict';
+const ICON={
+home:'M4 11L12 4.500L20 11V19.500H14.500V14H9.500V19.500H4Z',apps:'M4.500 4.500H10V10H4.500ZM14 4.500H19.500V10H14ZM4.500 14H10V19.500H4.500ZM14 14H19.500V19.500H14Z',
+games:'M7 8H17a4 4 0 0 1 4 4.500L20.300 17a2 2 0 0 1-3.600.8L15 15.500H9L7.300 17.800A2 2 0 0 1 3.700 17L3 12.500A4 4 0 0 1 7 8M8 10.500V13M6.700 11.800H9.300M15.500 11.800H16.500',
+library:'M5 4.500V19.500M9.500 4.500V19.500M13.500 5L18.500 19M3.500 19.500H20.500',updates:'M12 4V14.500M7.500 10.500L12 15L16.500 10.500M5 19.500H19',settings:'M4 7H13M17 7H20M4 17H7M11 17H20M15 5V9M9 15V19',
+shield:'M12 3L19 5.800V11.500C19 16 16 19.300 12 21C8 19.300 5 16 5 11.500V5.800ZM9 12L11.200 14.200L15.200 9.800',eye:'M12 5C7 5 3.500 9.500 2.500 12C3.500 14.500 7 19 12 19C17 19 20.500 14.500 21.500 12C20.500 9.500 17 5 12 5M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',undo:'M5 12a7 7 0 1 0 2.300-5.200M5 4V8H9',back:'M14.500 6L8.500 12L14.500 18',
+files:'M3 7V18a1.500 1.500 0 0 0 1.500 1.500H19.500A1.500 1.500 0 0 0 21 18V9a1.500 1.500 0 0 0-1.500-1.500H12L10 5H4.500A1.500 1.500 0 0 0 3 6.500Z',web:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12H21M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',device:'M4 8H8L9.500 5.500H14.500L16 8H20V19H4ZM12 10.500a3 3 0 1 0 0 6a3 3 0 1 0 0-6',sound:'M4 9.500V14.500H8L13 19V5L8 9.500ZM16.500 9a4.500 4.500 0 0 1 0 6',print:'M7 9V4H17V9M7 16H4V9H20V16H17M7 13H17V20H7Z',screen:'M3.500 5H20.500V16H3.500ZM9 20H15M12 16V20',system:'M12 8.500a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7M12 3V5.500M12 18.500V21M3 12H5.500M18.500 12H21M5.600 5.600L7.400 7.400M16.600 16.600L18.400 18.400M18.400 5.600L16.600 7.400M7.400 16.600L5.600 18.400'};
+// Build page pieces from plain values. App text is only ever set as text, never as HTML.
+function el(tag,props,...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(v===undefined||v===false||v===null)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const kid of kids.flat())if(kid!==null&&kid!==undefined&&kid!==false)n.append(kid);return n}
+function ico(name,size=20){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width',size);s.setAttribute('height',size);s.setAttribute('class','i');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',ICON[name]);s.append(p);return s}
+const $=id=>document.getElementById(id);
+const S={apps:[],by:{},picks:null,installed:new Set(),builtin:new Set(),jobs:{},updates:null,view:['home'],past:[],stores:[]};
+let bridge,serial=0;const waiting={};
+function ask(name,...args){return new Promise((yes,no)=>{const id=++serial;waiting[id]=[yes,no];bridge.ask(JSON.stringify({id,name,args}))})}
+function told(text){const m=JSON.parse(text);
+ if(m.id){const w=waiting[m.id];delete waiting[m.id];if(w)m.error?w[1](new Error(m.error)):w[0](m.result);return}
+ if(m.event==='status'){status(m.data);refresh()}
+ else if(m.event==='progress'){if(S.jobs[m.data.id]){S.jobs[m.data.id].progress=m.data.progress;paint(m.data.id)}}
+ else if(m.event==='done')finished(m.data);
+ else if(m.event==='updates'){S.updates=m.data;drawNav();if(S.view[0]==='updates')draw(true)}
+ else if(m.event==='goto'){S.past=[];S.view=[m.data];draw()}
+ else if(m.event==='show'){if(S.by[m.data])go('app',m.data);else toast('That app isn\u2019t in the store.')}}
+function status(s){S.installed=new Set(s.installed);S.builtin=new Set(s.builtin);S.jobs={};for(const j of s.jobs)S.jobs[j.id]=j}
+function finished(d){const a=S.by[d.id],n=a?a.name:'The app';if(d.error)toast((d.kind==='remove'?'Couldn\u2019t remove ':d.kind==='update'?'Couldn\u2019t update ':'Couldn\u2019t install ')+n+'. '+d.error);else if(!d.stopped){if(S.updates&&d.kind!=='install'){S.updates=S.updates.filter(x=>x!==d.id);drawNav()}toast(n+(d.kind==='remove'?' was removed.':d.kind==='update'?' is up to date.':' is ready to use.'))}}
+let timer;function toast(t){const b=$('toast');b.textContent=t;b.style.display='block';clearTimeout(timer);timer=setTimeout(()=>b.style.display='none',5000)}
+const fail=e=>toast(e.message||'Something went wrong. Try again in a minute.');
+
+function icon(a){const letter=()=>el('div',{class:'icon letter','aria-hidden':'true'},(a.name||'?')[0].toUpperCase());if(!a.icon)return letter();const i=el('img',{class:'icon',src:a.icon,alt:''});i.addEventListener('error',()=>i.replaceWith(letter()));return i}
+function maker(a){return el('div',{class:'by',title:a.verified?'Verified: the people who make this app put it here':'Not verified: someone else may have packaged this app'},a.verified?ico('shield',13):null,el('span',{},a.maker||(a.verified?'Verified publisher':'Unknown publisher')))}
+function action(id,big){const b=el('button',{class:'act','data-app':id,'data-big':big?1:undefined});fill(b);b.addEventListener('click',e=>{e.stopPropagation();const j=S.jobs[id];if(j)ask('cancel',id).catch(fail);else if(S.installed.has(id)||S.builtin.has(id))ask('open',id).catch(fail);else ask('install',id).catch(fail)});return b}
+function fill(b){const id=b.dataset.app,j=S.jobs[id],name=(S.by[id]||{}).name||'';b.className='act'+(b.dataset.big?' big':'');b.replaceChildren();
+ if(j){b.classList.add('busy');const bar=el('i');bar.style.width=j.progress+'%';b.append(bar,el('span',{},j.kind==='remove'?'Removing':j.progress?j.progress+'%':'Waiting'));b.setAttribute('aria-label','Stop '+name);b.title='Click to stop'}
+ else if(S.installed.has(id)||S.builtin.has(id)){b.classList.add('quiet');b.append('Open');b.setAttribute('aria-label','Open '+name);b.title=''}
+ else{b.append('Get');b.setAttribute('aria-label','Get '+name);b.title=''}}
+function paint(id){for(const b of document.querySelectorAll('.act[data-app]'))if(!id||b.dataset.app===id)fill(b)}
+function refresh(){paint();if(['library','updates','app'].includes(S.view[0]))draw(true)}
+function card(a,extra){return el('div',{class:'card'},el('button',{class:'hit','aria-label':a.name+', details',onclick:()=>go('app',a.id)}),icon(a),el('div',{},el('div',{class:'name'},a.name),extra?el('div',{class:'by'},el('span',{},extra)):maker(a)),action(a.id))}
+const found=ids=>ids.map(i=>S.by[i]).filter(Boolean);
+function row(title,list){return list.length?el('section',{},el('h2',{},title),el('div',{class:'grid'},list.map(a=>card(a)))):null}
+// Long lists arrive in pieces so the window never freezes
+function long(list){const g=el('div',{class:'grid'});let n=0;const more=()=>{g.append(...list.slice(n,n+=60).map(a=>card(a)))};more();const end=el('div');if(n<list.length){const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){more();if(n>=list.length)o.disconnect()}},{root:$('main'),rootMargin:'600px'});o.observe(end)}return[g,end]}
+const back=()=>S.past.length?el('button',{class:'back',onclick:()=>{S.view=S.past.pop();draw()}},ico('back',16),'Back'):null;
+
+const KINDS=[['All',null],['Work',['Office','Finance','ProjectManagement']],['Chat',['InstantMessaging','Chat','VideoConference','Telephony','Email']],['Photos and art',['Graphics','Photography']],['Music and video',['AudioVideo','Audio','Video']],['Internet',['Network','WebBrowser']],['Learning',['Education','Science']],['Tools',['Utility','System']],['Making software',['Development']]];
+const isGame=a=>a.cats.includes('Game');
+const VIEWS={
+home(){const f=(i,b,t)=>el('div',{class:'fact'},ico(i),el('div',{},el('b',{},b),t));return[
+ el('div',{class:'top'},el('div',{class:'hero'},el('small',{},'New to Free Range OS?'),el('h1',{},'Get the apps you had on Windows'),el('p',{},'Pick from a list of what you used before. We install the same app, or the closest one that works.'),el('button',{onclick:()=>go('windows')},'Get started')),
+ el('div',{class:'trust'},el('h2',{},'Every app shows where it came from'),f('shield','Verified publisher','A check mark means the people who make the app put it here.'),f('eye','What it can use','Camera, files and internet, in plain words.'),f('undo','Easy to undo','Remove any app in one click.'))),
+ ...S.picks.rows.map(r=>row(r.title,found(r.apps)))]},
+apps(kind=0){const want=KINDS[kind][1],list=S.apps.filter(a=>!isGame(a)&&(!want||want.some(c=>a.cats.includes(c))));return[el('h2',{},'Apps'),el('div',{class:'chips'},KINDS.map(([n],i)=>el('button',{'aria-pressed':String(i===kind),onclick:()=>{S.view=['apps',i];draw()}},n))),...long(list)]},
+games(){return[el('h2',{},'Games'),...long(S.apps.filter(isGame))]},
+windows(){const have=S.picks.windows.map(g=>[g.group,g.apps.filter(x=>S.by[x[1]])]);return[back(),el('section',{},el('h2',{},'Get the apps you had on Windows'),el('p',{class:'empty'},'Find what you used before. If that exact app isn\u2019t made for this system, we show the closest one.')),...have.map(([t,l])=>l.length?el('section',{},el('h2',{},t),el('div',{class:'grid'},l.map(([old,id,how])=>{const a=S.by[id];return card({...a,name:old},how==='same'?'The same app':'Closest match: '+a.name)}))):null)]},
+library(){const l=S.apps.filter(a=>S.installed.has(a.id)||S.builtin.has(a.id)||S.jobs[a.id]);return[el('h2',{},'Library'),l.length?el('div',{class:'grid'},l.map(a=>card(a))):el('p',{class:'empty'},'Apps you get will show up here.')]},
+updates(){if(!S.updates)return[el('h2',{},'Updates'),el('p',{class:'empty'},'Checking for updates\u2026')];const l=found(S.updates);return[el('div',{class:'head'},el('h2',{},'Updates'),l.length?el('button',{class:'act',onclick:()=>ask('update_all').catch(fail)},'Update all'):null),el('p',{class:'empty'},l.length?'You don\u2019t have to do this. Apps also update by themselves in the background.':'Everything is up to date. Apps update by themselves in the background.'),el('div',{class:'grid'},l.map(a=>{const c=card(a);if(!S.jobs[a.id])c.lastChild.replaceWith(el('button',{class:'act',onclick:()=>ask('update',a.id).catch(fail)},'Update'));return c}))]},
+settings(){return[el('h2',{},'Settings'),el('section',{},el('div',{},el('b',{},'Your store'),el('p',{class:'empty'},'This one opens when you click an app link on a website. We picked it for you, and you can change it.')),el('div',{class:'opts',role:'radiogroup','aria-label':'Your store'},S.stores.map(s=>el('button',{class:'opt',role:'radio','aria-checked':String(s.on),onclick:()=>ask('set_store',s.key).then(r=>{S.stores=r;draw(true)}).catch(fail)},el('i',{class:'dot'}),el('span',{},el('b',{},s.name),s.key==='freerange'?'Comes with Free Range OS':'Another store with the same apps. Choosing it adds it to your menu.'))))),el('p',{class:'tag'},'Free Range OS is an independent project. It isn\u2019t connected to or approved by Microsoft or the makers of the apps listed here. Their names belong to them.')]},
+search(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean),old={};for(const g of S.picks.windows)for(const[n,id]of g.apps)old[id]=(old[id]||'')+' '+n.toLowerCase();
+ const top=new Set(S.picks.rows.flatMap(r=>r.apps));
+ const hit=[];for(const a of S.apps){const n=a.name.toLowerCase(),rest=(a.summary+' '+a.maker+' '+a.words.join(' ')).toLowerCase(),o=old[a.id]||'';let s=0;for(const t of w){const v=n===t?60:n.startsWith(t)?40:n.includes(t)?25:o.includes(t)?22:rest.includes(t)?6:-1;if(v<0){s=-1;break}s+=v}if(s<0)continue;if(n===q.toLowerCase())s+=60;hit.push([s+(a.verified?4:0)+(top.has(a.id)?5:0),a])}
+ hit.sort((x,y)=>y[0]-x[0]||x[1].name.localeCompare(y[1].name));return[el('h2',{},hit.length?'Results for \u201c'+q+'\u201d':'Nothing found for \u201c'+q+'\u201d'),hit.length?null:el('p',{class:'empty'},'Check the spelling, or try the name of the app you used on Windows.'),...long(hit.map(h=>h[1]))]},
+app(id){const a=S.by[id],d=S.detail&&S.detail.id===id?S.detail:null,mine=S.installed.has(id),box=[];
+ if(d){box.push(el('div',{class:'box'},el('h2',{},'What it can use'),...(d.uses===null?[el('p',{class:'tag'},'We couldn\u2019t check this right now.')]:d.uses.length?d.uses.map(([i,t])=>el('div',{class:'fact'},ico(i),el('div',{},t))):[el('div',{class:'fact'},ico('shield'),el('div',{},'Nothing extra. It keeps to itself.'))])),
+ el('div',{class:'box'},...[['Made by',d.maker||'Unknown'],['Version',d.version],['Download size',d.size],['Kind',d.free?'Open source':'Made by a company, code is private']].filter(r=>r[1]).map(([k,v])=>el('div',{class:'row'},k,el('b',{},v))),d.home?el('button',{class:'linky',onclick:()=>ask('link',id,'home').catch(fail)},'Visit website'):null,d.help?el('button',{class:'linky',onclick:()=>ask('link',id,'help').catch(fail)},'Get help'):null))}
+ return[back(),el('div',{class:'apphead'},icon(a),el('div',{},el('h1',{},a.name),maker(a),el('p',{},a.summary)),el('span',{}),el('div',{class:'acts'},mine&&!S.jobs[id]?el('button',{class:'act big quiet',onclick:()=>ask('remove',id).catch(fail)},'Remove'):null,action(id,true))),
+ a.verified?null:el('div',{class:'note'},'This app isn\u2019t verified. It may have been packaged by someone other than '+(a.maker||'its makers')+'. Many good apps aren\u2019t verified yet, but check before you type passwords into it.'),
+ d&&d.shots.length?el('div',{class:'shots',tabindex:0,'aria-label':'Pictures of '+a.name},d.shots.map(u=>{const i=el('img',{src:u,alt:'',loading:'lazy'});i.addEventListener('error',()=>i.remove());return i})):null,
+ el('div',{class:'cols'},el('div',{class:'about'},d?d.about.map(([t,x])=>el('div',{class:t==='li'?'li':undefined},x)):el('p',{class:'empty'},'Loading\u2026')),el('div',{class:'side'},box))]}
+};
+const NAV=[['home','Home'],['apps','Apps'],['games','Games'],['library','Library'],null,['updates','Updates'],['settings','Settings']];
+function drawNav(){$('nav').replaceChildren(...NAV.map(n=>n?el('button',{'aria-current':S.view[0]===n[0]?'page':undefined,onclick:()=>{$('q').value='';S.past=[];S.view=[n[0]];if(n[0]==='settings')ask('stores').then(r=>{S.stores=r;if(S.view[0]==='settings')draw(true)}).catch(fail);draw()}},ico(n[0]),n[1],n[0]==='updates'&&S.updates&&S.updates.length?el('span',{class:'count'},String(S.updates.length)):null):el('div',{class:'gap'})))}
+function draw(stay){const m=$('main'),y=m.scrollTop;m.replaceChildren(el('div',{class:'wrap'},VIEWS[S.view[0]](...S.view.slice(1))));m.scrollTop=stay?y:0;drawNav()}
+function go(...v){S.past.push(S.view);S.view=v;draw();if(v[0]==='app')ask('details',v[1]).then(d=>{S.detail=d;if(S.view[0]==='app'&&S.view[1]===d.id)draw(true)}).catch(fail)}
+let typing;$('q').addEventListener('input',e=>{clearTimeout(typing);typing=setTimeout(()=>{const q=e.target.value.trim();if(!S.apps.length)return;if(q)S.view=['search',q];else if(S.view[0]==='search')S.view=['home'];S.past=[];draw()},120)});
+document.addEventListener('keydown',e=>{if((e.ctrlKey&&e.key==='f')||(e.key==='/'&&document.activeElement!==$('q'))){e.preventDefault();$('q').focus()}else if(e.key==='Escape'&&document.activeElement===$('q')&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input'))}else if(e.altKey&&e.key==='ArrowLeft'&&S.past.length){S.view=S.past.pop();draw()}});
+document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+function begin(b){bridge=b;$('main').replaceChildren(el('div',{class:'wrap'},el('p',{class:'empty'},'Getting the apps ready\u2026')));
+ ask('start').then(r=>{S.apps=r.apps;S.picks=r.picks;for(const a of r.apps)S.by[a.id]=a;status(r.status);if(!r.apps.length){$('main').replaceChildren(el('div',{class:'wrap'},el('h2',{},'We can\u2019t reach the store'),el('p',{class:'empty'},'Check your internet connection, then try again.'),el('button',{class:'act',onclick:()=>begin(b)},'Try again')));return}draw();ask('ready').catch(()=>{})}).catch(fail)}
+</script>
+</body>
+</html>
