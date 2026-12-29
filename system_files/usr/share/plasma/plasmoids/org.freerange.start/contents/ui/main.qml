@@ -12,6 +12,7 @@ PlasmoidItem {
     // Never shown: the popup below is our own window. Plasma needs one to exist
     // before it gives the taskbar button its size.
     fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
+    onExpandedChanged: if (expanded) expanded = false
     toolTipMainText: menu.visible ? "" : "Start"
     toolTipSubText: ""
 

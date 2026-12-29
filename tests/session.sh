@@ -19,7 +19,7 @@ W=$(busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell eval
 busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s "activate widget $W"
 shot calendar 3
 busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s "activate widget $W"
-export QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu"
+export QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu" QT_QUICK_BACKEND=software
 py() { /usr/bin/python3 -I -X faulthandler -c "import sys; sys.path[:0] = ['/usr/share/$1', '/usr/share/freerange']; import $2; sys.exit($2.main())"; }
 py freerange-pc pc > /shots/pc.log 2>&1 & shot pc 10; pkill -f freerange-pc
 kcmshell6 kcm_pulseaudio > /shots/kcm.log 2>&1 & shot settings 6; pkill kcmshell6

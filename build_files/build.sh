@@ -181,6 +181,14 @@ preset dolphinrc General ShowStatusBar          FullWidth
 preset dolphinrc IconsMode PreviewSize          64
 preset baloofilerc General "only basic indexing" true        # quicker first days
 
+# Window titles say what is open, under the names our menu uses
+TITLES=$(rpm -ql aurorae | grep '\.qml$' | xargs -r grep -l 'client\.caption' || true)
+echo "title files: $TITLES"
+for f in $TITLES; do
+    sed -i 's/\(text: *\)\(decoration\.client\.caption\)/\1\2.replace(\/ [\\u2014\\u2013-] Dolphin$\/, "").replace(\/KWrite$\/, "Notes").replace(\/Gwenview$\/, "Photos").replace(\/Okular$\/, "PDF Reader").replace(\/Elisa$\/, "Music").replace(\/Mozilla Thunderbird$\/, "Mail").replace(\/Mozilla Firefox$\/, "Web").replace(\/KolourPaint$\/, "Paint")/' "$f"
+    grep -n 'client.caption' "$f"
+done
+
 # No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
 rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \
       /etc/xdg/autostart/bazzite-portal-agent.desktop \

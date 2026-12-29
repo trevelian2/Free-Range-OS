@@ -10,6 +10,7 @@ PlasmoidItem {
     // Never shown: the popup below is our own window. Plasma needs one to exist
     // before it gives the taskbar button its size.
     fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
+    onExpandedChanged: if (expanded) expanded = false
     toolTipMainText: calendar.visible ? "" : Qt.formatDate(now, "dddd, MMMM d, yyyy")
     toolTipSubText: ""
 
@@ -48,7 +49,7 @@ PlasmoidItem {
         Column {
             anchors { right: parent.right; rightMargin: 9; verticalCenter: parent.verticalCenter }
             Text { id: timeText; anchors.right: parent.right; text: clock.time; color: "#ffffff"; font { family: "Inter"; pixelSize: 12 } }
-            Text { id: dateText; anchors.right: parent.right; text: clock.now.toLocaleDateString(Qt.locale(), Locale.ShortFormat); color: "#ffffff"; font { family: "Inter"; pixelSize: 12 } }
+            Text { id: dateText; anchors.right: parent.right; text: clock.now.toLocaleDateString(Qt.locale(), Qt.locale().dateFormat(Locale.ShortFormat).replace(/y+/, "yyyy")); color: "#ffffff"; font { family: "Inter"; pixelSize: 12 } }
         }
     }
 

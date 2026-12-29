@@ -1,5 +1,6 @@
 """One window for our own apps: a local page in front, Python doing the work behind it."""
 import json
+import os
 import sys
 import threading
 
@@ -76,6 +77,8 @@ class Page(QWebEnginePage):
 
 
 def run(name, title, page_file, make_worker, message="", size=(1280, 820), smallest=(760, 520), web_pictures=False, desktop=""):
+    # Mesa's "which graphics card" helper crashes on machines without one
+    os.environ.setdefault("NODEVICE_SELECT", "1")
     qt = QApplication(sys.argv[:1])
     qt.setApplicationName(name)
     qt.setApplicationDisplayName(title)

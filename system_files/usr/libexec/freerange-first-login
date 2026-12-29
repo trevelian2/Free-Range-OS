@@ -5,6 +5,7 @@ import os
 import pwd
 import re
 import time
+from xml.sax.saxutils import quoteattr
 from pathlib import Path
 
 desk = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop"
@@ -21,3 +22,38 @@ if icon.exists():
             f = desk / f"{name}.desktop"
             if f.exists():
                 os.utime(f, (start + i, start + i))
+
+# The side of the folder window: your folders and USB drives, nothing else
+home = Path(os.environ.get("FR_HOME", Path.home()))
+places, done = home / ".local/share/user-places.xbel", home / ".local/share/freerange-places"
+if not done.exists():
+    rows = [("Home", "", "user-home"), ("Desktop", "Desktop", "user-desktop"), ("Documents", "Documents", "folder-documents"),
+            ("Downloads", "Downloads", "folder-downloads"), ("Pictures", "Pictures", "folder-pictures"),
+            ("Music", "Music", "folder-music"), ("Videos", "Videos", "folder-videos")]
+    marks = "".join(f""" <bookmark href={quoteattr((home / d).as_uri())}>
+  <title>{t}</title>
+  <info>
+   <metadata owner="http://freedesktop.org"><bookmark:icon name="{i}"/></metadata>
+   <metadata owner="http://www.kde.org"><ID>{n + 1}/0</ID><isSystemItem>true</isSystemItem></metadata>
+  </info>
+ </bookmark>
+""" for n, (t, d, i) in enumerate(rows))
+    hidden = {"Devices", "RecentlySaved", "Remote", "SearchFor", "Tags"}
+    groups = "".join(f"   <GroupState-{g}-IsHidden>{str(g in hidden).lower()}</GroupState-{g}-IsHidden>\n"
+                     for g in ("Places", "Remote", "RecentlySaved", "SearchFor", "Devices", "RemovableDevices", "Tags"))
+    places.parent.mkdir(parents=True, exist_ok=True)
+    new = places.with_suffix(".new")
+    new.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel>
+<xbel xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks" xmlns:kdepriv="http://www.kde.org/kdepriv" xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info">
+ <info>
+  <metadata owner="http://www.kde.org">
+{groups}   <kde_places_version>4</kde_places_version>
+   <withRecentlyUsed>true</withRecentlyUsed>
+   <withBaloo>true</withBaloo>
+  </metadata>
+ </info>
+{marks}</xbel>
+""")
+    new.replace(places)
+    done.touch()
