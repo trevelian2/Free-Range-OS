@@ -1,0 +1,19 @@
+#!/usr/bin/python3 -I
+"""Sets the signed-in person's picture for the start menu and the sign-in screen."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from PIL import Image, ImageOps
+
+source = sys.argv[1]
+if source.startswith("file:"):
+    source = unquote(urlsplit(source).path)
+face = Path.home() / ".face"
+with Image.open(source) as im:
+    ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (512, 512), Image.LANCZOS).save(face, "PNG")
+face.chmod(0o644)
+subprocess.run(["busctl", "call", "org.freedesktop.Accounts", f"/org/freedesktop/Accounts/User{os.getuid()}",
+                "org.freedesktop.Accounts.User", "SetIconFile", "s", str(face)], check=True)

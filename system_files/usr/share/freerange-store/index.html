@@ -157,7 +157,7 @@ let typing;$('q').addEventListener('input',e=>{clearTimeout(typing);typing=setTi
 document.addEventListener('keydown',e=>{if((e.ctrlKey&&e.key==='f')||(e.key==='/'&&document.activeElement!==$('q'))){e.preventDefault();$('q').focus()}else if(e.key==='Escape'&&document.activeElement===$('q')&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input'))}else if(e.altKey&&e.key==='ArrowLeft'&&S.past.length){S.view=S.past.pop();draw()}});
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
 function begin(b){bridge=b;$('main').replaceChildren(el('div',{class:'wrap'},el('p',{class:'empty'},'Getting the apps ready\u2026')));
- ask('start').then(r=>{S.apps=r.apps;S.picks=r.picks;for(const a of r.apps)S.by[a.id]=a;status(r.status);if(!r.apps.length){$('main').replaceChildren(el('div',{class:'wrap'},el('h2',{},'We can\u2019t reach the store'),el('p',{class:'empty'},'Check your internet connection, then try again.'),el('button',{class:'act',onclick:()=>begin(b)},'Try again')));return}draw();ask('ready').catch(()=>{})}).catch(fail)}
+ ask('start').then(r=>{S.apps=r.apps;S.picks=r.picks;for(const a of r.apps)S.by[a.id]=a;status(r.status);if(!r.apps.length){$('main').replaceChildren(el('div',{class:'wrap'},el('h2',{},'We can\u2019t reach the store'),el('p',{class:'empty'},'Check your internet connection, then try again.'),el('div',{},el('button',{class:'act',onclick:()=>begin(b)},'Try again'))));return}draw();ask('ready').catch(()=>{})}).catch(fail)}
 </script>
 </body>
 </html>

@@ -1,13 +1,84 @@
 #!/usr/bin/python3 -I
-"""The first time someone signs in, name the PC icon after them: "Alex's PC"."""
+"""The first time someone signs in: name the PC icon after them ("Alex's PC") and
+put the desktop icons in order."""
 import os
 import pwd
 import re
+import subprocess
+import time
+from xml.sax.saxutils import quoteattr
 from pathlib import Path
 
-icon = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop" / "1-computer.desktop"
+desk = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop"
 first = os.environ.get("FR_NAME", pwd.getpwuid(os.getuid()).pw_gecos).split(",")[0].split()
-if icon.exists() and first:
+icon = desk / "1-computer.desktop"
+if icon.exists():
     text = icon.read_text()
-    # Only while it still has the name we gave it
-    icon.write_text(re.sub(r"^Name=My PC$", lambda _: f"Name={first[0]}'s PC", text, flags=re.M))
+    if re.search(r"^Name=My PC$", text, re.M):
+        if first:
+            icon.write_text(re.sub(r"^Name=My PC$", lambda _: f"Name={first[0]}'s PC", text, flags=re.M))
+        # The desktop sorts by date, so new files always land after these
+        start = time.time() - 60
+        for i, name in enumerate(("1-computer", "2-network", "3-bin")):
+            f = desk / f"{name}.desktop"
+            if f.exists():
+                os.utime(f, (start + i, start + i))
+
+# The side of the folder window: your folders and USB drives, nothing else
+home = Path(os.environ.get("FR_HOME", Path.home()))
+places, done = home / ".local/share/user-places.xbel", home / ".local/share/freerange-places"
+if not done.exists():
+    rows = [("Home", "", "user-home"), ("Desktop", "Desktop", "user-desktop"), ("Documents", "Documents", "folder-documents"),
+            ("Downloads", "Downloads", "folder-downloads"), ("Pictures", "Pictures", "folder-pictures"),
+            ("Music", "Music", "folder-music"), ("Videos", "Videos", "folder-videos")]
+    marks = "".join(f""" <bookmark href={quoteattr((home / d).as_uri())}>
+  <title>{t}</title>
+  <info>
+   <metadata owner="http://freedesktop.org"><bookmark:icon name="{i}"/></metadata>
+   <metadata owner="http://www.kde.org"><ID>{n + 1}/0</ID><isSystemItem>true</isSystemItem></metadata>
+  </info>
+ </bookmark>
+""" for n, (t, d, i) in enumerate(rows))
+    hidden = {"Devices", "RecentlySaved", "Remote", "SearchFor", "Tags"}
+    groups = "".join(f"   <GroupState-{g}-IsHidden>{str(g in hidden).lower()}</GroupState-{g}-IsHidden>\n"
+                     for g in ("Places", "Remote", "RecentlySaved", "SearchFor", "Devices", "RemovableDevices", "Tags"))
+    places.parent.mkdir(parents=True, exist_ok=True)
+    new = places.with_suffix(".new")
+    new.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel>
+<xbel xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks" xmlns:kdepriv="http://www.kde.org/kdepriv" xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info">
+ <info>
+  <metadata owner="http://www.kde.org">
+{groups}   <kde_places_version>4</kde_places_version>
+   <withRecentlyUsed>true</withRecentlyUsed>
+   <withBaloo>true</withBaloo>
+  </metadata>
+ </info>
+{marks}</xbel>
+""")
+    new.replace(places)
+    done.touch()
+
+# Sound, network and battery by the clock. Everything else waits behind the arrow.
+# Plasma has no switch for this from outside, so set it in the file the taskbar
+# just made and have it read that again, once, while the first sign-in is loading.
+HIDE = ["org.kde.plasma.brightness", "org.kde.plasma.clipboard", "org.kde.plasma.keyboardlayout", "org.kde.plasma.devicenotifier",
+        "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod",
+        "org.kde.plasma.weather", "org.kde.plasma.bluetooth", "org.kde.kdeconnect"]
+SHOW = ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]
+tidy, conf = home / ".local/share/freerange-tray", home / ".config/plasma-org.kde.plasma.desktop-appletsrc"
+if not tidy.exists() and "FR_HOME" not in os.environ:
+    for _ in range(60):
+        time.sleep(.5)
+        text = conf.read_text() if conf.exists() else ""
+        tray = re.search(r"^\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\]\n(?:[^\[].*\n)*plugin=org\.kde\.plasma\.systemtray$", text, re.M)
+        if not tray:
+            continue
+        subprocess.run(["systemctl", "--user", "stop", "plasma-plasmashell.service"])
+        for key, items in (("hiddenItems", HIDE), ("shownItems", SHOW)):
+            subprocess.run(["kwriteconfig6", "--file", str(conf), "--group", "Containments", "--group", tray[1], "--group", "Applets",
+                            "--group", tray[2], "--group", "General", "--key", key, ",".join(items)])
+        tidy.parent.mkdir(parents=True, exist_ok=True)
+        tidy.touch()
+        subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell.service"])
+        break

@@ -6,18 +6,23 @@ set -ouex pipefail
 cp -avf "/ctx/system_files"/. /
 
 # GitHub uploads can lose the "this is a program" mark, so set it here
-chmod 755 /usr/bin/freerange-{store,control} /usr/libexec/freerange-first-{apps,login}
+chmod 755 /usr/bin/freerange-{store,control,files} /usr/libexec/freerange-{first-login,set-picture}
 
 # Make our desktop the default for new users
 sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.freerange.desktop/' /etc/xdg/kdeglobals
 grep -q '^LookAndFeelPackage=org.freerange.desktop$' /etc/xdg/kdeglobals
 
 # Tools for our artwork, and the toolkit our store window uses
-dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine
+dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine \
+    rsms-inter-fonts aurorae sddm sddm-wayland-plasma plymouth-plugin-two-step
 
 # A web browser. It needs a video helper that matches the one Bazzite has, from
 # sources Bazzite keeps switched off, so allow those for this one step.
 dnf5 -y install --enable-repo='fedora-multimedia*' --enable-repo=fedora-cisco-openh264 firefox
+
+# Everyday apps, built in so they work from the first minute with no download
+dnf5 -y install gwenview okular kcalc kolourpaint vlc thunderbird elisa-player kamoso kclock kweather \
+    libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-kf6
 
 # Icons, at every size
 for art in /ctx/art/*.svg; do
@@ -39,9 +44,18 @@ install -Dm644 /tmp/art/wallpaper.jpg "$WALLS/contents/images/3840x2160.jpg"
 install -Dm644 /tmp/art/login.jpg "$WALLS/login.jpg"
 install -Dm644 /tmp/art/small.jpg /usr/share/freerange-store/hero.jpg
 
+# Title bars and startup animation
+python3 /ctx/make_theme.py /tmp/theme
+cp -r /tmp/theme/aurorae /tmp/theme/plymouth /usr/share/
+rsvg-convert -w 200 -h 200 /ctx/art/freerange-menu.svg -o /usr/share/plymouth/themes/freerange/watermark.png
+
 # Sign-in and lock screens
-sed -i -E "s#^(Preview)?Image=.*#\\1Image=file://$WALLS/login.jpg#" /usr/lib/plasmalogin/defaults.conf
-grep -q "^Image=file://$WALLS/login.jpg$" /usr/lib/plasmalogin/defaults.conf
+systemctl disable plasmalogin.service || true
+systemctl enable --force sddm.service
+chmod 755 /usr/libexec/freerange-setup
+systemctl enable freerange-setup.service
+touch /etc/plasma-setup-done             # our installer already asked
+rm -f /etc/sddm.conf
 if [[ -f /etc/xdg/kscreenlockerrc ]]; then
     sed -i -E "s#^(Preview)?Image=.*#\\1Image=$WALLS/contents/images/3840x2160.jpg#" /etc/xdg/kscreenlockerrc
 fi
@@ -51,9 +65,12 @@ BROWSER=org.mozilla.firefox.desktop
 [[ -f "/usr/share/applications/$BROWSER" ]] || BROWSER=firefox.desktop
 [[ -f "/usr/share/applications/$BROWSER" ]]
 LAYOUT=/usr/share/plasma/look-and-feel/org.freerange.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
-sed -i "s/__BROWSER__/$BROWSER/" "$LAYOUT" /etc/xdg/mimeapps.list
+START=/usr/share/plasma/plasmoids/org.freerange.start/contents/config/main.xml
+MAIL=net.thunderbird.Thunderbird.desktop
+[[ -f "/usr/share/applications/$MAIL" ]] || MAIL="$(basename "$(ls /usr/share/applications/*hunderbird*.desktop | head -1)")"
+sed -i -e "s/__BROWSER__/$BROWSER/" -e "s/__MAIL__/$MAIL/" "$LAYOUT" "$START" /etc/xdg/mimeapps.list
 sed -i "s/\"org.mozilla.firefox.desktop\"/\"$BROWSER\"/" /usr/share/freerange-store/picks.json
-if grep -q __BROWSER__ "$LAYOUT" /etc/xdg/mimeapps.list; then exit 1; fi
+if grep -qE "__(BROWSER|MAIL)__" "$LAYOUT" "$START" /etc/xdg/mimeapps.list; then exit 1; fi
 
 # One store out of the box. Bazaar stays as a backup: hidden from the menu until
 # someone picks it in the store's settings.
@@ -72,13 +89,61 @@ if [[ -f "$SETTINGS" ]]; then
 fi
 
 # Stop the build here if the store or the Control Panel can't start
-python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-store", "/usr/share/freerange-control", "/usr/share/freerange"]; import window, backend, store, control'
+python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-store", "/usr/share/freerange-control", "/usr/share/freerange-pc", "/usr/share/freerange"]; import window, backend, store, control, pc'
 command -v kcmshell6
 command -v flatpak
-rm -rf /usr/share/freerange{,-store,-control}/__pycache__
+rm -rf /usr/share/freerange{,-store,-control,-pc}/__pycache__
 
-# Everyday apps (photos, PDF, video, office, mail) download by themselves
-systemctl enable freerange-first-apps.timer
+# Call apps what they do. Their own names still work in search.
+call() {     # file, name, icon
+    local f="/usr/share/applications/$1" was
+    [[ -f "$f" ]] || { echo "NOTE: no $1 to rename"; return 0; }
+    was="$(sed -n 's/^Name=//p' "$f" | head -1)"
+    # Only the first section: the ones after it are the right-click choices
+    sed -i -e '1,/^\[Desktop Action/{/^\(Name\|GenericName\|Keywords\)\[/d;/^GenericName=/d;/^Icon=/d;s/^Name=.*/Name='"$2"'\nIcon='"$3"'\nGenericName='"$was"'/}' "$f"
+    grep -q '^Keywords=' "$f" || sed -i "0,/^GenericName=/s//Keywords=$was;\nGenericName=/" "$f"
+}
+call org.kde.dolphin.desktop     Files      org.kde.dolphin
+call "$BROWSER"                  Web        freerange-web
+call "$MAIL"                     Mail       freerange-mail
+call org.kde.gwenview.desktop    Photos     freerange-photos
+call org.kde.elisa.desktop       Music      freerange-music
+call vlc.desktop                 Videos     freerange-videos
+call org.kde.kwrite.desktop      Notes      freerange-notes
+call org.kde.kcalc.desktop       Calculator freerange-calculator
+call org.kde.kolourpaint.desktop Paint      freerange-paint
+call org.kde.kamoso.desktop      Camera     freerange-camera
+call org.kde.kclock.desktop      Clock      freerange-clock
+call org.kde.kweather.desktop    Weather    freerange-weather
+call org.kde.plasma-systemmonitor.desktop "Task Manager" freerange-tasks
+sed -i -e 's/^Exec=dolphin.*/Exec=freerange-files %u/' -e '/^DBusActivatable=/d' /usr/share/applications/org.kde.dolphin.desktop
+call org.kde.ark.desktop         "Zip Files"       org.kde.ark
+call org.kde.konsole.desktop     Terminal          utilities-terminal
+call org.kde.spectacle.desktop   Screenshot        org.kde.spectacle
+call org.kde.filelight.desktop   "Disk Space"      org.kde.filelight
+call org.gnome.DiskUtility.desktop "Disk Management" org.kde.partitionmanager
+call org.kde.plasma.emojier.desktop Emoji          preferences-desktop-emoticons
+call org.kde.kdeconnect.app.desktop "Phone Link"   kdeconnect
+call org.kde.okular.desktop      "PDF Reader"      org.kde.okular
+call org.kde.krdc.desktop        "Remote Desktop"  krdc
+call libreoffice-writer.desktop  Writer            libreoffice-writer
+call libreoffice-calc.desktop    Spreadsheets      libreoffice-calc
+call libreoffice-impress.desktop Presentations     libreoffice-impress
+
+# Tools for people who tinker stay installed but out of the menu
+for f in bbrew btop btrfs-assistant cardwire-gui nvtop discourse bazzite-documentation bazzite-steam-bpm \
+         com.gerbilsoft.rom-properties.rp-config input-remapper-gtk io.github.rfrench3.bazzite-updater waydroid-container-restart \
+         waydroid.app.install waydroid.market Waydroid webapp-manager yad-icon-browser org.kde.kjournaldbrowser org.kde.kdebugsettings \
+         org.kde.kinfocenter org.kde.kmenuedit org.kde.khelpcenter org.kde.kwalletmanager org.kde.krfb org.kde.krfb.virtualmonitor \
+         org.kde.knetattach org.kde.plasma-interactiveconsole org.kde.klipper org.kde.kfind org.kde.kfontview org.kde.kate orca \
+         org.kde.gwenview_importer org.kde.kcolorschemeeditor libreoffice-startcenter firewall-config org.kde.akonadi.configdialog \
+         org.freedesktop.IBus.Setup org.kde.kdeconnect.sms net.lutris.Lutris1 org.kde.vpnimport \
+         ibus-setup-{anthy,chewing,hangul,libbopomofo,libpinyin,m17n,tb,typing-booster}; do
+    f="/usr/share/applications/$f.desktop"
+    if [[ -f "$f" ]]; then
+        sed -i -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]$/s//&\nNoDisplay=true/' "$f"
+    fi
+done
 
 # Settings people coming from Windows expect. All can be changed in Settings.
 preset() {
@@ -87,9 +152,61 @@ preset() {
     done
 }
 preset kcminputrc  Keyboard        NumLock        0              # Num Lock on
+preset ksplashrc   KSplash         Engine         KSplashQML
+preset ksplashrc   KSplash         Theme          org.freerange.desktop
 preset kdeglobals  KDE             SingleClick    false          # double-click opens
 preset kwinrc      Effect-overview BorderActivate 9              # no surprise in the top left corner
 preset ksmserverrc General         loginMode      emptySession   # start clean after a restart
+
+# One look everywhere: smaller type and tighter buttons shrink every window's
+# header, buttons and footer, not just our own apps.
+F="-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+preset kdeglobals General font                 "Inter,9,$F"
+preset kdeglobals General menuFont             "Inter,9,$F"
+preset kdeglobals General toolBarFont          "Inter,9,$F"
+preset kdeglobals General smallestReadableFont "Inter,8,$F"
+preset kdeglobals WM      activeFont           "Inter,9,$F"
+preset kdeglobals General fixed                "Noto Sans Mono,9,$F"
+preset kdeglobals KDE     ShowIconsOnPushButtons false
+preset kdeglobals KDE     AnimationDurationFactor 0.6
+preset kdeglobals Icons   Theme                FreeRange
+preset kdeglobals "Toolbar style" ToolButtonStyleOtherToolbars NoText
+preset kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae.v2
+preset kwinrc org.kde.kdecoration2 theme   __aurorae__svg__FreeRange
+preset kwinrc org.kde.kdecoration2 ButtonsOnLeft  M
+preset kwinrc org.kde.kdecoration2 ButtonsOnRight IAX
+preset kwinrc org.kde.kdecoration2 BorderSizeAuto false
+preset kwinrc org.kde.kdecoration2 BorderSize     None
+preset kdeglobals "Toolbar style" ToolButtonStyle IconOnly
+preset breezerc Common OutlineIntensity OutlineLow
+preset breezerc Style  MenuOpacity 100
+preset dolphinrc General ShowFullPathInTitlebar false
+preset dolphinrc General RememberOpenedTabs     false
+preset dolphinrc General ShowStatusBar          FullWidth
+preset dolphinrc IconsMode PreviewSize          64
+preset kwriterc General "Show welcome view for new window" false
+preset baloofilerc General "only basic indexing" true        # quicker first days
+
+# Window titles say what is open, under the names our menu uses
+python3 /ctx/names.py "/usr/share/locale/en_US@names/LC_MESSAGES"
+
+# The store's list of apps, so its first visit doesn't wait for a download
+if curl -fsSL --retry 3 --max-time 120 https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz -o /tmp/apps.xml.gz; then
+    HOME=/tmp python3 -c '
+import sys, gzip, json
+sys.path.insert(0, "/usr/share/freerange-store"); sys.dont_write_bytecode = True
+import backend
+with gzip.open("/tmp/apps.xml.gz") as f: apps = backend.parse(f)
+assert len(apps) > 1000, len(apps)
+with gzip.open("/usr/share/freerange-store/apps.json.gz", "wt") as f: json.dump(apps, f)
+print("store apps:", len(apps))'
+fi
+
+# US English until someone picks another language, so dates and times look right
+echo LANG=en_US.UTF-8 > /etc/locale.conf
+
+# Steam opens when you open it, not on its own over a new desktop
+{ grep -rliE '^Exec=.*steam' /etc/xdg/autostart /etc/skel/.config/autostart 2>/dev/null || true; } | tee /dev/stderr | xargs -r rm -f
 
 # No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
 rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \
@@ -106,15 +223,13 @@ Prepend=$BROWSER;org.kde.dolphin.desktop;freerange-store.desktop;steam.desktop;f
 IgnoreDefaults=true
 EOF
 
+# Only the folders people know, no Templates, Public or Projects
+if [[ -f /etc/xdg/user-dirs.defaults ]]; then sed -i -E '/^(TEMPLATES|PUBLICSHARE|PROJECTS)=/d' /etc/xdg/user-dirs.defaults; fi
+
 # Icons on the desktop
 mkdir -p /etc/skel/Desktop
-cat > "/etc/skel/Desktop/1-computer.desktop" <<'EOF'
-[Desktop Entry]
-Type=Link
-Name=My PC
-Icon=freerange-computer
-URL[$e]=file://$HOME
-EOF
+sed /^NoDisplay=/d /usr/share/applications/freerange-pc.desktop > /etc/skel/Desktop/1-computer.desktop
+chmod 755 /etc/skel/Desktop/1-computer.desktop
 cat > "/etc/skel/Desktop/2-network.desktop" <<'EOF'
 [Desktop Entry]
 Type=Link
@@ -142,8 +257,20 @@ done
 # Our name. ID stays "bazzite" on purpose: the installer and update tools use it.
 sed -i -E \
     -e 's/^NAME=.*/NAME="Free Range OS"/' \
-    -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Free Range OS (prototype, based on Bazzite)"/' \
+    -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Free Range OS"/' \
     /usr/lib/os-release
 
 # Let the desktop find the new menu icon
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+gtk-update-icon-cache -f /usr/share/icons/FreeRange || true
+
+# Startup: our logo instead of scrolling text. The startup image has to be made
+# again to carry it, the same way Bazzite makes theirs.
+sed -i -e 's/^Theme=.*/Theme=freerange/' /usr/share/plymouth/plymouthd.defaults
+plymouth-set-default-theme freerange
+KERNEL="$(ls /usr/lib/modules | sort -V | tail -1)"
+mkdir -p "$(realpath -m /root)"
+DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$KERNEL" --reproducible --add fido2 -f "/usr/lib/modules/$KERNEL/initramfs.img"
+chmod 0600 "/usr/lib/modules/$KERNEL/initramfs.img"
+lsinitrd "/usr/lib/modules/$KERNEL/initramfs.img" > /tmp/startup.txt
+for f in watermark lock entry bullet throbber-0001; do grep -q "themes/freerange/$f.png" /tmp/startup.txt; done

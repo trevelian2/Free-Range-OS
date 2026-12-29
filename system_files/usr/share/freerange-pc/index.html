@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-freerange'">
+<title>Home</title>
+<style>
+:root{--ink:#16211f;--soft:#55625f;--line:#e1e7e6;--green:#1b6f63;--page:#fff;--hover:#eef2f1;--rail:#e3e9e8}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4f2;--soft:#a9bab6;--line:#2c4046;--green:#4fb8a6;--page:#17292e;--hover:#24414a;--rail:#2c4046}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:13px/18px Inter,"Noto Sans",sans-serif;user-select:none;overflow:hidden;display:flex}
+nav{width:176px;flex-shrink:0;border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px;overflow:auto}nav button{height:30px;padding:0 12px;border-radius:5px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav button[aria-current]{background:#e3eeeb;font-weight:600}
+main{flex:1;min-width:0;overflow:auto;padding:22px 26px 26px}
+@media (prefers-color-scheme:dark){nav button[aria-current]{background:#24443f}}
+button{font:inherit;color:inherit;border:0;background:none;text-align:left;border-radius:6px;cursor:default}button:hover{background:var(--hover)}
+:focus-visible{outline:2px solid #e9b04a;outline-offset:-1px}
+h2{margin:0 0 10px;font-size:14px;line-height:20px;font-weight:600}
+section+section{margin-top:28px}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px}.folders button{height:60px;padding:0 12px;display:flex;align-items:center;gap:14px}
+.drives{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.drives button{padding:12px;display:flex;align-items:center;gap:14px}
+svg{flex-shrink:0;width:44px;height:44px}.info{flex:1;min-width:0}.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail{height:6px;border-radius:3px;margin:7px 0 6px;background:var(--rail);overflow:hidden}.rail i{display:block;height:6px;background:var(--green)}.rail i.full{background:#c8442f}
+.space{font-size:12px;color:var(--soft)}#say{margin-top:18px;color:var(--soft)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ea"></stop><stop offset="1" stop-color="#8d9aa5"></stop></linearGradient><linearGradient id="gSla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b79"></stop><stop offset="1" stop-color="#2c3743"></stop></linearGradient><linearGradient id="gFb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b63c"></stop><stop offset="1" stop-color="#e08f14"></stop></linearGradient><linearGradient id="gFf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"></stop><stop offset="1" stop-color="#f9b93a"></stop></linearGradient><linearGradient id="gScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad4ee"></stop><stop offset="1" stop-color="#1f6fb0"></stop></linearGradient><symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 14a5 5 0 0 1 5-5H16.600a5 5 0 0 1 3.500 1.400L23.500 13.700H39a5 5 0 0 1 5 5V30H4Z" fill="url(#gFb)"></path><path d="M4 21.500a4 4 0 0 1 4-4H18.700a5 5 0 0 0 3-1L23.600 15a5 5 0 0 1 3-1H39.500a4.500 4.500 0 0 1 4.500 4.500V35a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="url(#gFf)"></path></symbol><symbol id="i-disk" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="5" fill="url(#gGry)"></rect><rect x="4" y="27" width="40" height="9" rx="4" fill="#7b8995"></rect><circle cx="37" cy="31.5" r="2.2" fill="#7ff0b0"></circle><rect x="9" y="30.2" width="16" height="2.6" rx="1.3" fill="#dfe6ea"></rect></symbol><symbol id="i-usb" viewBox="0 0 48 48"><rect x="15" y="4" width="18" height="12" rx="2" fill="#c6d1d9"></rect><rect x="19" y="8" width="3.5" height="4" rx="0.8" fill="#5b6b79"></rect><rect x="26" y="8" width="3.5" height="4" rx="0.8" fill="#5b6b79"></rect><rect x="11" y="15" width="26" height="29" rx="5" fill="url(#gSla)"></rect><circle cx="24" cy="29" r="3" fill="#7ff0b0"></circle></symbol><symbol id="i-disc" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gGry)"></circle><path d="M24 4A20 20 0 0 1 44 24H31A7 7 0 0 0 24 17Z" fill="#fff" opacity="0.55"></path><circle cx="24" cy="24" r="7" fill="#f4f8fa"></circle><circle cx="24" cy="24" r="3" fill="#8d9aa5"></circle></symbol></defs></svg>
+<nav id="side" aria-label="Places"></nav>
+<main>
+<section><h2>Folders</h2><div class="folders" id="folders"></div></section>
+<section><h2>Drives</h2><div class="drives" id="drives"></div></section>
+<div id="say" role="status"></div>
+</main>
+<script nonce="freerange">
+'use strict';
+const $=id=>document.getElementById(id);let bridge,serial=0;const waiting={};
+function ask(name,...args){return new Promise((yes,no)=>{const id=++serial;waiting[id]=[yes,no];bridge.ask(JSON.stringify({id,name,args}))})}
+function told(text){const m=JSON.parse(text),w=waiting[m.id];if(!w)return;delete waiting[m.id];m.error?w[1](new Error(m.error)):w[0](m.result)}
+const div=(c,t)=>{const d=document.createElement('div');d.className=c;if(t!==undefined)d.textContent=t;return d};
+function size(b){const u=['bytes','KB','MB','GB','TB'];let i=0;while(b>=1000&&i<4){b/=1000;i++}return(b>=100||i<3?Math.round(b):b.toFixed(1).replace('.0',''))+' '+u[i]}
+function tile(i){const b=document.createElement('button'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(s.namespaceURI,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+i.icon);s.append(u);
+ const f=div('info');f.append(div('name',i.name));if(i.total){if(i.free!==undefined){const r=div('rail'),x=document.createElement('i'),used=1-i.free/i.total;x.style.width=(used*100).toFixed(1)+'%';if(used>.9)x.className='full';r.append(x);f.append(r,div('space',size(i.free)+' free of '+size(i.total)))}else f.append(div('space',size(i.total)+', click to open'))}
+ b.append(s,f);b.addEventListener('click',()=>{$('say').textContent='';ask('open',i.device||i.path).then(load).catch(e=>{$('say').textContent=e.message})});return b}
+function side(r){const go=i=>{const b=document.createElement('button');b.textContent=i.name;b.addEventListener('click',()=>ask('open',i.device||i.path).catch(e=>{$('say').textContent=e.message}));return b};const h=document.createElement('button');h.textContent='Home';h.setAttribute('aria-current','page');$('side').replaceChildren(h,...r.folders.map(go))}
+let last='';
+function load(){return ask('start').then(r=>{const now=JSON.stringify(r);if(now===last)return;last=now;side(r);$('folders').replaceChildren(...r.folders.map(tile));$('drives').replaceChildren(...r.drives.map(tile))})}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// Notice drives being plugged in or removed
+setInterval(()=>{if(bridge&&!document.hidden)load().catch(()=>{})},4000);
+function begin(b){bridge=b;load().catch(e=>{$('say').textContent=e.message});ask('ready').catch(()=>{})}
+</script>
+</body>
+</html>

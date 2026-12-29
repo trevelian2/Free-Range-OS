@@ -1,5 +1,6 @@
 """One window for our own apps: a local page in front, Python doing the work behind it."""
 import json
+import os
 import sys
 import threading
 
@@ -19,6 +20,7 @@ class Bridge(QObject):
     links and settled() for slow work to do once the page is up.
     """
     tell = pyqtSignal(str)
+    leave = pyqtSignal()            # close the window
 
     def __init__(self, make_worker, waiting=""):
         super().__init__()
@@ -44,6 +46,9 @@ class Bridge(QObject):
                 reply["result"] = None
             else:
                 reply["result"] = self.worker.call(m["name"], m["args"])
+                if getattr(self.worker, "finished", False):
+                    self.leave.emit()
+                    return
         except ValueError as e:
             reply["error"] = str(e)
         except Exception as e:
@@ -71,12 +76,14 @@ class Page(QWebEnginePage):
         return None
 
 
-def run(name, title, page_file, make_worker, message="", size=(1280, 820), smallest=(760, 520), web_pictures=False):
+def run(name, title, page_file, make_worker, message="", size=(1280, 820), smallest=(760, 520), web_pictures=False, desktop="", full_screen=False):
+    # Mesa's "which graphics card" helper crashes on machines without one
+    os.environ.setdefault("NODEVICE_SELECT", "1")
     qt = QApplication(sys.argv[:1])
     qt.setApplicationName(name)
     qt.setApplicationDisplayName(title)
-    qt.setDesktopFileName(name)
-    qt.setWindowIcon(QIcon.fromTheme(name))
+    qt.setDesktopFileName(desktop or name)
+    qt.setWindowIcon(QIcon.fromTheme(desktop or name))
 
     # Already open? Pass the message on and let that window come forward.
     other = QLocalSocket()
@@ -110,6 +117,7 @@ def run(name, title, page_file, make_worker, message="", size=(1280, 820), small
     channel = QWebChannel(page)
     channel.registerObject("bridge", bridge)
     page.setWebChannel(channel)
+    bridge.leave.connect(qt.quit)
 
     dark = qt.styleHints().colorScheme() == Qt.ColorScheme.Dark
     page.setBackgroundColor(QColor("#122227" if dark else "#f6f8f8"))
@@ -118,7 +126,7 @@ def run(name, title, page_file, make_worker, message="", size=(1280, 820), small
     view.resize(*size)
     view.setMinimumSize(*smallest)
     page.load(home)
-    view.show()
+    view.showFullScreen() if full_screen else view.show()
 
     QLocalServer.removeServer(name)
     server = QLocalServer()

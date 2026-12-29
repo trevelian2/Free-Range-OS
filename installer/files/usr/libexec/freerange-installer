@@ -1,0 +1,3 @@
+#!/bin/sh
+export QT_QPA_PLATFORM=wayland
+exec /usr/bin/python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-installer", "/usr/share/freerange"]; import setup_app; sys.exit(setup_app.main())'

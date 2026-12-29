@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Maps
+Comment=Find places and directions
+Exec=xdg-open https://www.openstreetmap.org/
+Icon=freerange-maps
+Categories=Utility;
+Keywords=directions;places;route;
+StartupNotify=false

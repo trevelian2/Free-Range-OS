@@ -2,7 +2,14 @@
  "builtin": {
   "com.valvesoftware.Steam": "steam.desktop",
   "org.mozilla.firefox": "org.mozilla.firefox.desktop",
-  "net.lutris.Lutris": "net.lutris.Lutris.desktop"
+  "net.lutris.Lutris": "net.lutris.Lutris.desktop",
+  "org.kde.gwenview": "org.kde.gwenview.desktop",
+  "org.kde.okular": "org.kde.okular.desktop",
+  "org.kde.kcalc": "org.kde.kcalc.desktop",
+  "org.kde.kolourpaint": "org.kde.kolourpaint.desktop",
+  "org.videolan.VLC": "vlc.desktop",
+  "org.mozilla.Thunderbird": "net.thunderbird.Thunderbird.desktop",
+  "org.libreoffice.LibreOffice": "libreoffice-writer.desktop"
  },
  "rows": [
   {

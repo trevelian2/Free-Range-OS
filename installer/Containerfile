@@ -1,0 +1,22 @@
+# The setup disc: a small system that does one thing, install Free Range OS.
+ARG OS=localhost/free-range-os:latest
+FROM ${OS} AS os
+
+FROM quay.io/fedora/fedora-bootc:45
+RUN dnf -y install --setopt=install_weak_deps=0 --exclude=plasma-workspace,plasma-desktop \
+        kwin kwin-wayland python3-pyqt6 python3-pyqt6-webengine qt6-qtwayland layer-shell-qt rsms-inter-fonts \
+        google-noto-sans-fonts mesa-dri-drivers mesa-vulkan-drivers mesa-libEGL mesa-libGL libglvnd-gles libglvnd-egl libglvnd-glx libglvnd-opengl glibc-langpack-en xkeyboard-config \
+        plymouth plymouth-scripts plymouth-plugin-two-step dracut-live \
+        podman sudo openssl mokutil dosfstools btrfs-progs dbus-daemon \
+    && dnf clean all
+COPY --from=os /usr/share/freerange/window.py /usr/share/freerange/window.py
+COPY --from=os /usr/share/plymouth/themes/freerange /usr/share/plymouth/themes/freerange
+COPY --from=os /usr/share/wallpapers/FreeRange/login.jpg /usr/share/freerange-installer/back.jpg
+COPY --from=os /usr/share/freerange-store/hero.jpg /usr/share/freerange-installer/side.jpg
+COPY --from=os /etc/pki/akmods/certs/ /usr/share/freerange-installer/certs/
+COPY installer/files/ /
+ARG IMAGE
+ARG SIZE
+RUN echo "$IMAGE" > /usr/share/freerange-installer/image && echo "$SIZE" > /usr/share/freerange-installer/size
+COPY installer/setup.sh /tmp/setup.sh
+RUN bash /tmp/setup.sh

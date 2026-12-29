@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Games
+Comment=Your games library
+Exec=steam steam://open/games
+Icon=freerange-games
+Categories=Game;
+Keywords=steam;play;library;
+StartupNotify=false

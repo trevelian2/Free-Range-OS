@@ -1,0 +1,63 @@
+name: 4. Try the installer on a virtual PC
+
+# Makes a test setup disc, installs from it on a virtual PC and saves pictures.
+# Uses the test copy of the OS, never the one people install.
+on:
+  push:
+    branches: [next]
+    paths: ['installer/**', 'tests/install.py', 'tests/.run', '.github/workflows/test-installer.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: test-installer
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: next
+      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: Get a virtual PC
+        run: |
+          sudo apt-get update -q; sudo apt-get install -yq qemu-system-x86 qemu-utils ovmf python3-pil btrfs-progs
+          sudo chmod a+rw /dev/kvm; df -h / /mnt || true
+      - name: Make the disc
+        run: |
+          set -o pipefail
+          OS="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/free-range-os"
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          sudo podman pull -q "$OS:test"
+          sudo LEVEL=2 installer/build.sh "$OS:test" "$OS:latest" "$PWD/disc/setup.iso" 2>&1 | tee build.log | tail -300
+          ls -lh disc; df -h /
+      - name: Install from it
+        run: |
+          mkdir -p shots; sudo podman system prune -af >/dev/null || true
+          for kind in bios; do sudo python3 tests/install.py disc/setup.iso shots $kind 2>&1 | tee shots/$kind.log || true; done
+      - name: Read the new PC's own log
+        if: always()
+        run: |
+          sudo modprobe nbd max_part=8
+          for kind in uefi bios; do
+            [ -f /var/tmp/$kind.qcow2 ] || continue
+            sudo qemu-nbd -c /dev/nbd0 /var/tmp/$kind.qcow2; sleep 2
+            { lsblk -f /dev/nbd0; for p in /dev/nbd0p*; do
+              sudo blkid "$p" | grep -q btrfs || continue
+              sudo mount -o ro "$p" /mnt || sudo mount -o ro,rescue=all "$p" /mnt; df -h /mnt
+              sudo find /mnt/boot -maxdepth 3 | head -60; sudo cat /mnt/boot/grub2/grub.cfg /mnt/boot/grub2/custom.cfg; sudo cat /mnt/boot/loader*/entries/*.conf
+              sudo journalctl -D /mnt/ostree/deploy/default/var/log/journal --no-pager -o short-monotonic -n 4000
+              sudo umount /mnt; done; } > shots/$kind-pc.txt 2>&1 || true
+            sudo qemu-nbd -d /dev/nbd0; sleep 1
+          done
+      - name: Save pictures
+        if: always()
+        run: |
+          mkdir -p shots; tail -c 200000 build.log > shots/build.log || true; sudo chown -R "$USER" shots
+          cd shots; git init -q -b installer-shots; git config user.name preview; git config user.email preview@users.noreply.github.com
+          git add -A; git commit -qm "Installer pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" installer-shots

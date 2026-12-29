@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file:; style-src 'unsafe-inline'; script-src 'nonce-freerange' 'unsafe-eval'">
+<title>Free Range OS Setup</title>
+<style>
+:root{--ink:#16211f;--soft:#55625f;--line:#e1e7e6;--green:#1b6f63;--warn:#9c3a1c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:Inter,'Noto Sans',sans-serif;color:var(--ink);font-size:14px;line-height:21px;background:#0b1f24 url(back.jpg) center/cover;display:flex;align-items:center;justify-content:center;user-select:none;cursor:default}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+#card{width:min(1080px,calc(100vw - 48px));height:min(700px,calc(100vh - 48px));border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.45);display:flex}
+#side{width:300px;flex-shrink:0;padding:36px 24px;color:#fff;display:flex;flex-direction:column;gap:36px;background:linear-gradient(180deg,rgba(6,26,30,.72),rgba(6,26,30,.25) 75%),url(side.jpg) 30% 50%/auto 100%}
+.brand{display:flex;align-items:center;gap:12px;padding:0 12px;font-size:17px;font-weight:600}
+#steps{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+#steps li{height:44px;border-radius:6px;padding:0 12px;display:flex;align-items:center;gap:12px}#steps li.on{background:rgba(255,255,255,.16);font-weight:600}
+#steps b{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:rgba(255,255,255,.22);color:#fff}
+#steps .on b{background:#fff;color:#124c44}#steps .done b{background:#e9b04a;color:#2a1c00}
+#off{margin-top:auto;align-self:flex-start;background:none;border:0;color:#fff;display:flex;align-items:center;gap:10px;height:36px;border-radius:6px;padding:0 12px;font-size:13px}#off:hover{background:rgba(255,255,255,.16)}
+main{flex:1;min-width:0;padding:40px 48px 28px;display:flex;flex-direction:column}
+#page{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+h1{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}p{margin:0;color:var(--soft)}
+#foot{display:flex;justify-content:space-between;align-items:center;height:38px;margin-top:16px;flex-shrink:0}
+.b{height:38px;border-radius:5px;font-weight:600;padding:0 24px;border:1px solid #cfd8d6;background:#fff}.b:hover{background:#f3f6f5}.b.go{background:var(--green);border-color:var(--green);color:#fff}.b.go:hover{background:#155a50}.b:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #e9b04a;outline-offset:2px}
+.list{margin-top:14px;display:flex;flex-direction:column;gap:8px;overflow:auto;padding:3px}
+.drive{position:relative;display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:8px;padding:14px 18px;cursor:pointer;flex-shrink:0}.drive:hover{background:#f6f8f8}.drive.on{border-color:var(--green);background:#eef5f3;box-shadow:inset 0 0 0 1px var(--green)}.drive.no{opacity:.5;cursor:default}
+.drive input{position:absolute;opacity:0}.drive:has(input:focus-visible){outline:2px solid #e9b04a;outline-offset:2px}
+.drive svg{width:40px;height:40px;flex-shrink:0}.drive div{flex:1;min-width:0}.drive strong{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drive span{color:var(--soft);font-size:13px;line-height:18px}.drive em{font-style:normal;font-weight:600}
+.form{margin-top:18px;display:flex;flex-direction:column;gap:16px;max-width:420px}.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}
+.form input,.form select{height:38px;border:1px solid #cfd8d6;border-radius:5px;padding:0 12px;background:#fff;font-weight:400;font-size:14px;width:100%;user-select:text}.form input:focus,.form select:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+.say{min-height:21px;color:var(--warn);font-size:13px}
+dl{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;padding:4px 20px}dl div{display:flex;padding:13px 0;border-top:1px solid var(--line)}dl div:first-child{border:0}dt{width:150px;color:var(--soft)}dd{margin:0;font-weight:600;flex:1;min-width:0}
+.sure{margin-top:14px;border-radius:8px;background:#fdf1ec;border:1px solid #f3cfc2;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer}.sure input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--warn);flex-shrink:0}.sure b{display:block}.sure span span{color:#6d4536;font-size:13px}
+#work{margin:auto 0;display:flex;flex-direction:column;gap:10px}#pc{font-size:56px;line-height:64px;font-weight:600;letter-spacing:-2px}
+.rail{height:8px;border-radius:4px;background:#e4ebe9;overflow:hidden;margin:10px 0 4px}.rail i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#1b6f63,#3fb39b)}
+.row{display:flex;justify-content:space-between;color:var(--soft)}
+pre{margin:12px 0 0;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:17px;white-space:pre-wrap;user-select:text;flex:1;min-height:0}
+@media (max-height:620px){main{padding:24px 32px 20px}.form{gap:10px}}
+@media (max-width:900px){#side{width:210px;padding:28px 12px}main{padding-left:28px;padding-right:28px}}
+</style>
+</head>
+<body>
+<div id="card">
+<aside id="side"><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="kD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5da"/><stop offset="1" stop-color="#1c9c86"/></linearGradient><linearGradient id="kE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f2952f"/></linearGradient></defs><path d="M5 35L17.500 14.500L27 30" fill="none" stroke="url(#kD)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.500 21L30.500 13L43 35" fill="none" stroke="url(#kE)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Range OS</div>
+<ol id="steps"></ol>
+<button id="off"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3V11M6.300 6.800A8 8 0 1 0 17.700 6.800"/></svg>Turn off</button></aside>
+<main><div id="page" aria-live="polite"></div><div id="foot"><button class="b" id="back">Back</button><button class="b go" id="next">Next</button></div></main>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="disk" viewBox="0 0 48 48"><rect x="4" y="13" width="40" height="22" rx="5" fill="#b8c4ca"/><rect x="4" y="13" width="40" height="13" rx="5" fill="#dfe6ea"/><rect x="4" y="24" width="40" height="11" rx="4" fill="#8d9aa5"/><circle cx="38" cy="29.500" r="2" fill="#7ff0d0"/></symbol><symbol id="stick" viewBox="0 0 48 48"><rect x="17" y="4" width="14" height="12" rx="1.500" fill="#c9d3d8"/><rect x="13" y="14" width="22" height="30" rx="5" fill="#2f7f73"/></symbol></svg>
+<script nonce="freerange">
+'use strict';
+const $=id=>document.getElementById(id);let bridge,serial=0;const waiting={};
+function ask(name,...args){return new Promise((yes,no)=>{const id=++serial;waiting[id]=[yes,no];bridge.ask(JSON.stringify({id,name,args}))})}
+function told(text){const m=JSON.parse(text);if(m.event){if(m.event==='progress')progress(m.data);return}const w=waiting[m.id];if(!w)return;delete waiting[m.id];m.error?w[1](new Error(m.error)):w[0](m.result)}
+function el(tag,at={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(at)){if(v===undefined||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k in e&&k!=='for'&&k!=='list')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!==undefined&&x!==false));return e}
+function use(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(s.namespaceURI,'use');u.setAttribute('href','#'+id);s.append(u);s.setAttribute('aria-hidden','true');return s}
+const size=b=>b>=1e12?(b/1e12).toFixed(1).replace('.0','')+' TB':Math.round(b/1e9)+' GB';
+const S={at:0,info:null,disk:null,name:'',pw:'',pw2:'',pc:'',pcOwn:false,keyboard:'us',timezone:'America/New_York',sure:false,p:null};
+const STEPS=['Welcome','Your drive','You','Ready','Install'];
+const title=(h,t)=>[el('h1',{},h),el('p',{},t)];
+const say=t=>{const s=$('say');if(s)s.textContent=t||''};
+const zoneName=z=>{const p=z.replaceAll('_',' ').split('/');return p.slice(1).reverse().join(', ')};
+function zones(){const groups={};for(const z of S.info.zones){const g=z.split('/')[0];(groups[g]??=[]).push(z)}return Object.entries(groups).map(([g,l])=>{const o=el('optgroup',{label:g});o.append(...l.sort((a,b)=>zoneName(a)<zoneName(b)?-1:1).map(z=>el('option',{value:z,selected:z===S.timezone},zoneName(z))));return o})}
+const field=(label,input)=>el('label',{},label,input);
+const PAGES=[
+ ()=>[...title('Let\u2019s set up your PC','It takes about 15 minutes, and most of that is waiting. First, two quick things.'),
+  el('div',{class:'form'},
+   field('Your keyboard',el('select',{id:'kb',onchange:e=>{S.keyboard=e.target.value;ask('keyboard',S.keyboard).catch(()=>{})}},...S.info.keyboards.map(([c,n])=>el('option',{value:c,selected:c===S.keyboard},n)))),
+   field('Your time zone, by nearest big city',el('select',{id:'tz',onchange:e=>{S.timezone=e.target.value}},...zones())))],
+ ()=>{const l=S.info.drives;return[...title('Where should it go?',l.some(d=>d.ok)?'Free Range OS uses a whole drive. Everything on it gets erased, but we\u2019ll ask once more before that happens.':'We didn\u2019t find a drive that\u2019s big enough. You need one with at least 25 GB. Plug one in and it will show up here.'),
+  el('div',{class:'list',role:'radiogroup','aria-label':'Drives'},...l.map(d=>el('label',{class:'drive'+(d.path===S.disk?' on':'')+(d.ok?'':' no')},el('input',{type:'radio',name:'d',checked:d.path===S.disk,disabled:!d.ok,onchange:()=>{S.disk=d.path;S.sure=false;for(const x of document.querySelectorAll('.drive'))x.classList.toggle('on',x.contains(document.activeElement)||x.querySelector('input').checked);buttons()}}),use(d.usb?'stick':'disk'),el('div',{},el('strong',{},d.name),el('span',{},d.kind+' \u00b7 '+(d.ok?d.holds:'Too small'))),el('em',{},size(d.size)))))]},
+ ()=>[...title('Who\u2019s using this PC?','You\u2019ll sign in with this. It stays on this PC, no online account needed.'),
+  el('div',{class:'form'},
+   field('Your name',el('input',{id:'name',value:S.name,maxLength:60,autocomplete:'off',spellcheck:false,oninput:e=>{S.name=e.target.value;if(!S.pcOwn){S.pc=S.name.trim()?S.name.trim().split(/\s+/)[0].normalize('NFKD').replace(/[^A-Za-z0-9-]/g,'')+'-PC':'';$('pcname').value=S.pc.replace(/^-PC$/,'My-PC')}say();buttons()}})),
+   field('Password',el('input',{id:'pw',type:'password',value:S.pw,oninput:e=>{S.pw=e.target.value;say();buttons()}})),
+   field('Password again',el('input',{id:'pw2',type:'password',value:S.pw2,oninput:e=>{S.pw2=e.target.value;say();buttons()}})),
+   field('Name for this PC',el('input',{id:'pcname',value:S.pc,maxLength:40,spellcheck:false,oninput:e=>{S.pc=e.target.value.replace(/[^A-Za-z0-9-]/g,'');S.pcOwn=!!S.pc;if(e.target.value!==S.pc)e.target.value=S.pc}})),
+   el('div',{class:'say',id:'say',role:'alert'}))],
+ ()=>{const d=drive();return[...title('Ready when you are','Check this over. Nothing has been changed so far.'),
+  el('dl',{},...[['Your name',S.name.trim()],['This PC',S.pc||'My-PC'],['Drive',`${d.name}, ${size(d.size)}`],['Time zone',zoneName(S.timezone)]].map(([a,b])=>el('div',{},el('dt',{},a),el('dd',{},b)))),
+  el('label',{class:'sure'},el('input',{id:'sure',type:'checkbox',checked:S.sure,onchange:e=>{S.sure=e.target.checked;buttons()}}),el('span',{},el('b',{},`Erase everything on ${d.name}`),el('span',{},(d.holds==='Empty'?'The drive looks empty.':d.holds+'.')+' All of it will be gone for good, so copy anything you want to keep first.'))),
+  el('div',{class:'say',id:'say',role:'alert'})]},
+ ()=>{const p=S.p||{step:'prepare',percent:0};
+  if(p.step==='failed')return[...title('That didn\u2019t work','The install stopped before it finished. You can try again. If it keeps happening, the notes below say why.'),el('pre',{id:'log',tabIndex:0},'')];
+  if(p.step==='done')return[el('div',{id:'work'},...title('You\u2019re all set',p.enroll?'One more thing after the restart: a blue screen will ask about a key. Pick Enroll MOK, then Continue, then Yes, and type the password freerange. That only happens once.':'Take out the USB stick or setup disc, then restart. Your new desktop is waiting.'))];
+  return[el('div',{id:'work'},el('div',{id:'pc'},'0%'),el('h1',{id:'what'},''),el('div',{class:'rail',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,id:'bar'},el('i',{})),el('div',{class:'row'},el('span',{id:'left'},''),el('span',{},'Keep the PC plugged in')))]}
+];
+const drive=()=>S.info.drives.find(d=>d.path===S.disk);
+const can=()=>[true,!!(drive()&&drive().ok),!!(S.name.trim()&&S.pw&&S.pw2),S.sure][S.at]??true;
+const running=()=>S.at===4&&!['done','failed'].includes(S.p?.step);
+function buttons(){$('next').disabled=!can();$('next').textContent=S.at===3?'Erase and install':S.at===4?(S.p?.step==='done'?'Restart now':'Try again'):'Next';$('next').hidden=running();$('back').style.visibility=S.at>0&&S.at<4?'':'hidden';$('off').hidden=running()}
+function draw(focus=true){$('steps').replaceChildren(...STEPS.map((t,i)=>el('li',{class:i===S.at?'on':i<S.at?'done':'','aria-current':i===S.at?'step':undefined},el('b',{},i<S.at?'\u2713':String(i+1)),t)));
+ $('page').replaceChildren(...PAGES[S.at]());buttons();if(S.at===4)paint();
+ if(focus){const f=[null,'.drive input:checked','#name','#sure'][S.at];(f&&$('page').querySelector(f)||$('next')).focus()}}
+function paint(){const p=S.p;if(!p||!$('bar'))return;const n=Math.floor(p.percent||0);$('pc').textContent=n+'%';$('bar').firstChild.style.width=(p.percent||0)+'%';$('bar').setAttribute('aria-valuenow',n);
+ $('what').textContent=p.step==='finish'?'Finishing touches':n<8?'Getting the drive ready':'Copying Free Range OS';
+ const m=p.left?Math.ceil(p.left/60):0;$('left').textContent=p.step==='finish'?'Almost there':m>1?`About ${m} minutes left`:p.left?'Less than a minute left':n>85?'Almost there':'Working out how long this takes'}
+function progress(p){const before=S.p;S.p=p;if(S.at!==4)return;if(['done','failed'].includes(p.step)){draw();if(p.step==='failed')ask('log').then(t=>{$('log').textContent=t});return}if(!before||!$('bar'))draw(false);paint()}
+function next(){if(!can()||running())return;
+ if(S.at===2&&S.pw!==S.pw2){say('The two passwords don\u2019t match. Type them again.');S.pw2='';$('pw2').value='';$('pw2').focus();buttons();return}
+ if(S.at===4){if(S.p?.step==='done'){$('next').disabled=true;ask('restart')}else{S.at=3;S.p=null;S.sure=false;draw()}return}
+ if(S.at===3){const go=$('next');go.disabled=true;ask('install',{disk:S.disk,name:S.name,password:S.pw,pc:S.pc,timezone:S.timezone,keyboard:S.keyboard}).then(()=>{S.at=4;draw()}).catch(e=>{say(e.message);buttons()});return}
+ S.at++;draw()}
+$('next').addEventListener('click',next);$('back').addEventListener('click',()=>{S.at--;draw()});$('off').addEventListener('click',()=>ask('off'));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();next()}if(e.key==='F5'||(e.ctrlKey&&'rRwW+-0'.includes(e.key)))e.preventDefault()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+function pick(){if(!drive()){const good=S.info.drives.filter(d=>d.ok);S.disk=good.length===1||good[0]&&!good[0].usb&&good.filter(d=>!d.usb).length===1?good[0].path:null}}
+// Drives can be plugged in while this page is open
+setInterval(()=>{if(bridge&&S.info&&S.at===1)ask('drives').then(l=>{if(S.at===1&&JSON.stringify(l)!==JSON.stringify(S.info.drives)){S.info.drives=l;pick();draw(false)}}).catch(()=>{})},3000);
+function begin(b){bridge=b;ask('start').then(r=>{S.info=r;pick();draw();ask('ready').catch(()=>{})}).catch(e=>{$('page').replaceChildren(...title('Setup couldn\u2019t start',e.message))})}
+</script>
+</body>
+</html>

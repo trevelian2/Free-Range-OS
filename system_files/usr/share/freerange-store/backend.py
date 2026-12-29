@@ -23,6 +23,7 @@ CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "freera
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "freerange-store.json"
 ARCH = platform.machine()
 REMOTE = "flathub"
+SHIPPED = Path(os.environ.get("FR_SHIPPED", "/usr/share/freerange-store/apps.json.gz"))  # so the first visit is instant
 FORMAT = 1  # raise when the cached list changes shape
 
 APP_ID = re.compile(r"^[A-Za-z_][\w-]*(\.[A-Za-z_][\w-]*)+$", re.ASCII)
@@ -223,6 +224,7 @@ class Store:
     def __init__(self, emit):
         self.emit = emit                    # emit(name, data) tells the window
         self.apps = {}
+        self.stale = False
         self.picks = json.loads((HERE / "picks.json").read_text())
         self.queue, self.job, self.proc = deque(), None, None
         self.lock = threading.Condition()
@@ -240,8 +242,12 @@ class Store:
     def start(self):
         self.apps = load_apps()
         if not self.apps:
-            run("flatpak", "update", "--appstream", "--system", REMOTE, timeout=300)
-            self.apps = load_apps()
+            try:
+                with gzip.open(SHIPPED) as f:
+                    self.apps = json.load(f)
+                self.stale = True           # settled() gets the current list
+            except (OSError, ValueError):
+                self._fetch()
         icons = list_dir() / "icons"
         light = []
         for a in self.apps.values():
@@ -249,7 +255,7 @@ class Store:
                 continue
             icon = next((p for p in (icons / s / f"{a['id']}.png" for s in ("128x128", "64x64")) if p.exists()), None)
             light.append({k: a[k] for k in ("id", "name", "summary", "maker", "verified", "cats", "words")}
-                         | {"icon": icon.as_uri() if icon else ""})
+                         | {"icon": icon.as_uri() if icon else f"https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/{a['id']}.png"})
         light.sort(key=lambda a: a["name"].lower())
         return {"apps": light, "picks": self.picks, "status": self.status()}
 
@@ -260,7 +266,14 @@ class Store:
         elif APP_ID.match(text):
             self.emit("show", text)
 
+    def _fetch(self):
+        run("flatpak", "update", "--appstream", "--system", REMOTE, timeout=300)
+        self.apps = load_apps() or self.apps
+
     def settled(self):
+        if self.stale:
+            self.stale = False
+            self._fetch()                   # shown the next time the store opens
         self.emit("updates", self.updates())
 
     def _builtin(self):

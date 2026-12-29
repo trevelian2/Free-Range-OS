@@ -7,55 +7,42 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     permissions:
-      contents: read
+      contents: write
       packages: read
-    env:
-      NAME: free-range-os
-      BUILDER: quay.io/centos-bootc/bootc-image-builder:latest
     steps:
-      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
-      - name: Point the installer at this OS
-        run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$NAME:latest"
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-          sed -i "s#__IMAGE__#$IMAGE#" disk_config/iso.toml
-          grep -F "$IMAGE" disk_config/iso.toml
-
-      # Ubuntu 26.04 blocks the installer tool from mounting its work folders.
-      # This only affects GitHub's temporary build machine, never the OS.
-      - name: Let the installer tool do its job
-        run: sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict || true
-
+      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
       - name: Get the OS
         run: |
-          sudo rm -rf /var/lib/containers/storage
-          sudo mkdir -p /etc/containers
-          printf '[storage]\ndriver = "overlay"\nrunroot = "/run/containers/storage"\ngraphroot = "/var/lib/containers/storage"\n' | sudo tee /etc/containers/storage.conf
+          OS="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/free-range-os:latest"
+          echo "OS=$OS" >> "$GITHUB_ENV"
           echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
-          # The installer tool only knows Fedora, so it gets a copy that says so.
-          # The real OS is not changed.
-          printf 'FROM %s\nRUN sed -i "s/^ID=.*/ID=fedora/" /usr/lib/os-release\n' "$IMAGE" > /tmp/Containerfile
-          mkdir -p /tmp/empty
-          sudo podman build -t localhost/installer:latest -f /tmp/Containerfile /tmp/empty
-
-      - name: Build the installer
+          sudo podman pull -q "$OS"
+      - name: Make the setup disc
         run: |
-          mkdir -p output
-          sudo podman run --rm --privileged --security-opt label=type:unconfined_t \
-            -v /var/lib/containers/storage:/var/lib/containers/storage \
-            -v ./output:/output \
-            -v ./disk_config/iso.toml:/config.toml:ro \
-            "$BUILDER" build --output /output --chown "$(id -u):$(id -g)" \
-            --use-librepo=True --type anaconda-iso localhost/installer:latest
-          find output -type f -exec ls -lh {} +
-
+          sudo installer/build.sh "$OS" "$OS" "$PWD/output/Free-Range-OS-Setup.iso"
+          sudo chown -R "$USER" output; ls -lh output
       - name: Save the installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: free-range-installer
+          name: Free-Range-OS-Setup
           path: output
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
+      # Install from this very disc on a virtual PC, so a broken one is never handed out
+      - name: Try it on a virtual PC
+        run: |
+          sudo podman system prune -af >/dev/null || true
+          sudo apt-get update -q; sudo apt-get install -yq qemu-system-x86 qemu-utils ovmf python3-pil
+          sudo chmod a+rw /dev/kvm; mkdir -p shots
+          sudo python3 tests/install.py output/Free-Range-OS-Setup.iso shots bios 2>&1 | tee shots/bios.log
+          grep -q '^done' shots/bios.log
+      - name: Save pictures
+        if: always()
+        run: |
+          mkdir -p shots; sudo chown -R "$USER" shots; cd shots
+          git init -q -b final-shots; git config user.name preview; git config user.email preview@users.noreply.github.com
+          git add -A; git commit -qm "Pictures of the finished installer"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" final-shots

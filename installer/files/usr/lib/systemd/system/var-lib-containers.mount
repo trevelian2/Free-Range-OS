@@ -1,0 +1,7 @@
+[Mount]
+What=tmpfs
+Where=/var/lib/containers
+Type=tmpfs
+Options=size=60%%,nr_inodes=1m
+[Install]
+WantedBy=local-fs.target

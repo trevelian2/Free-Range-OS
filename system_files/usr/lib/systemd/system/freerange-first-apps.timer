@@ -1,8 +1,0 @@
-[Unit]
-Description=Free Range OS: start downloading the everyday apps soon after startup
-
-[Timer]
-OnBootSec=40s
-
-[Install]
-WantedBy=timers.target

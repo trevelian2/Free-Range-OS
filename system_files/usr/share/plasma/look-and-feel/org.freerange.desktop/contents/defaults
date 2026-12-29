@@ -5,7 +5,7 @@ widgetStyle=Breeze
 ColorScheme=FreeRange
 
 [kdeglobals][Icons]
-Theme=breeze
+Theme=FreeRange
 
 [plasmarc][Theme]
 name=freerange
@@ -17,9 +17,11 @@ Image=FreeRange
 cursorTheme=breeze_cursors
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__FreeRange
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
 
 [ksplashrc][KSplash]
-Engine=none
-Theme=None
+Engine=KSplashQML
+Theme=org.freerange.desktop

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=Your calendar
+Exec=thunderbird -calendar
+Icon=freerange-calendar
+Categories=Office;Calendar;
+Keywords=events;appointments;schedule;
