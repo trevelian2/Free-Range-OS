@@ -1,0 +1,35 @@
+name: 3. Take pictures of a test version
+
+# Builds a test copy, runs it on a pretend screen and saves pictures.
+# It never changes the OS people install.
+on:
+  push:
+    branches: [next]
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: Build
+        run: sudo podman build -t localhost/test:latest . 2>&1 | tee build.log | grep -vE '^\s*(\[|Upgrading|Installing|Copying blob)' | tail -400; test "${PIPESTATUS[0]}" = 0
+      - name: Run it and take pictures
+        run: |
+          sudo modprobe vgem || sudo modprobe vkms || true
+          mkdir -p shots; DRI=""; [ -e /dev/dri ] && DRI="--device /dev/dri"
+          sudo podman run --rm --privileged $DRI --shm-size 1g -v "$PWD/tests:/tests:ro" -v "$PWD/shots:/shots" localhost/test:latest bash /tests/shots.sh || true
+          sudo chown -R "$USER" shots
+      - name: Save pictures
+        if: always()
+        run: |
+          mkdir -p shots; tail -c 200000 build.log > shots/build.log || true
+          cd shots; git init -q -b preview-shots; git config user.name preview; git config user.email preview@users.noreply.github.com
+          git add -A; git commit -qm "Pictures of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-shots

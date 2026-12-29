@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Free Range
+Description=Free Range OS sign-in
+Author=Free Range OS project
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=freerange
+Theme-API=2.0
+QtVersion=6

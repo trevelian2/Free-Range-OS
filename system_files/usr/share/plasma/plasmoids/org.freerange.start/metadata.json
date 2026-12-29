@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Free Range OS project" }],
+        "Category": "Application Launchers",
+        "Description": "Opens your apps",
+        "Icon": "freerange-menu",
+        "Id": "org.freerange.start",
+        "License": "GPL-2.0-or-later",
+        "Name": "Start",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

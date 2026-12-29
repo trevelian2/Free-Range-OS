@@ -1,0 +1,27 @@
+[Icon Theme]
+Name=Free Range
+Comment=Icons for Free Range OS
+Inherits=breeze,hicolor
+Directories=apps/scalable,places/scalable,devices/scalable
+FollowsColorScheme=true
+
+[apps/scalable]
+Size=48
+MinSize=22
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[places/scalable]
+Size=48
+MinSize=22
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[devices/scalable]
+Size=48
+MinSize=22
+MaxSize=512
+Type=Scalable
+Context=Devices

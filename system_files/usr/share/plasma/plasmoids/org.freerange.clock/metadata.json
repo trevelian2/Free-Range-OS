@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Free Range OS project" }],
+        "Category": "Date and Time",
+        "Description": "The time, a calendar and your plans",
+        "Icon": "freerange-calendar",
+        "Id": "org.freerange.clock",
+        "License": "GPL-2.0-or-later",
+        "Name": "Clock and Calendar",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

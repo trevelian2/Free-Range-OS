@@ -1,9 +1,0 @@
-# Everyday apps every PC starts with. They download once, in the background,
-# after the PC first gets online. Anyone can remove them and they stay removed.
-org.kde.gwenview
-org.kde.okular
-org.kde.kcalc
-org.videolan.VLC
-org.kde.kolourpaint
-org.mozilla.Thunderbird
-org.libreoffice.LibreOffice

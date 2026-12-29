@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="groups" type="String">
+      <label>Pinned apps, in named groups</label>
+      <default>[{"name": "Everyday", "apps": ["org.kde.dolphin.desktop", "__BROWSER__", "org.mozilla.thunderbird.desktop", "org.kde.gwenview.desktop", "vlc.desktop", "freerange-control.desktop"]}, {"name": "Play", "apps": ["steam.desktop", "freerange-store.desktop", "net.lutris.Lutris.desktop"]}]</default>
+    </entry>
+    <entry name="pinsOnTop" type="Bool">
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

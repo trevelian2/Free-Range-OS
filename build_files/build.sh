@@ -6,18 +6,23 @@ set -ouex pipefail
 cp -avf "/ctx/system_files"/. /
 
 # GitHub uploads can lose the "this is a program" mark, so set it here
-chmod 755 /usr/bin/freerange-{store,control} /usr/libexec/freerange-first-{apps,login}
+chmod 755 /usr/bin/freerange-{store,control,pc} /usr/libexec/freerange-{first-login,set-picture}
 
 # Make our desktop the default for new users
 sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.freerange.desktop/' /etc/xdg/kdeglobals
 grep -q '^LookAndFeelPackage=org.freerange.desktop$' /etc/xdg/kdeglobals
 
 # Tools for our artwork, and the toolkit our store window uses
-dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine
+dnf5 -y install librsvg2-tools python3-numpy python3-pillow python3-pyqt6-webengine \
+    rsms-inter-fonts aurorae sddm sddm-wayland-plasma plymouth-plugin-two-step
 
 # A web browser. It needs a video helper that matches the one Bazzite has, from
 # sources Bazzite keeps switched off, so allow those for this one step.
 dnf5 -y install --enable-repo='fedora-multimedia*' --enable-repo=fedora-cisco-openh264 firefox
+
+# Everyday apps, built in so they work from the first minute with no download
+dnf5 -y install gwenview okular kcalc kolourpaint vlc thunderbird \
+    libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-kf6
 
 # Icons, at every size
 for art in /ctx/art/*.svg; do
@@ -39,9 +44,15 @@ install -Dm644 /tmp/art/wallpaper.jpg "$WALLS/contents/images/3840x2160.jpg"
 install -Dm644 /tmp/art/login.jpg "$WALLS/login.jpg"
 install -Dm644 /tmp/art/small.jpg /usr/share/freerange-store/hero.jpg
 
+# Title bars and startup animation
+python3 /ctx/make_theme.py /tmp/theme
+cp -r /tmp/theme/aurorae /tmp/theme/plymouth /usr/share/
+rsvg-convert -w 200 -h 200 /ctx/art/freerange-menu.svg -o /usr/share/plymouth/themes/freerange/watermark.png
+
 # Sign-in and lock screens
-sed -i -E "s#^(Preview)?Image=.*#\\1Image=file://$WALLS/login.jpg#" /usr/lib/plasmalogin/defaults.conf
-grep -q "^Image=file://$WALLS/login.jpg$" /usr/lib/plasmalogin/defaults.conf
+systemctl disable plasmalogin.service || true
+systemctl enable --force sddm.service
+rm -f /etc/sddm.conf
 if [[ -f /etc/xdg/kscreenlockerrc ]]; then
     sed -i -E "s#^(Preview)?Image=.*#\\1Image=$WALLS/contents/images/3840x2160.jpg#" /etc/xdg/kscreenlockerrc
 fi
@@ -51,9 +62,10 @@ BROWSER=org.mozilla.firefox.desktop
 [[ -f "/usr/share/applications/$BROWSER" ]] || BROWSER=firefox.desktop
 [[ -f "/usr/share/applications/$BROWSER" ]]
 LAYOUT=/usr/share/plasma/look-and-feel/org.freerange.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
-sed -i "s/__BROWSER__/$BROWSER/" "$LAYOUT" /etc/xdg/mimeapps.list
+START=/usr/share/plasma/plasmoids/org.freerange.start/contents/config/main.xml
+sed -i "s/__BROWSER__/$BROWSER/" "$LAYOUT" "$START" /etc/xdg/mimeapps.list
 sed -i "s/\"org.mozilla.firefox.desktop\"/\"$BROWSER\"/" /usr/share/freerange-store/picks.json
-if grep -q __BROWSER__ "$LAYOUT" /etc/xdg/mimeapps.list; then exit 1; fi
+if grep -q __BROWSER__ "$LAYOUT" "$START" /etc/xdg/mimeapps.list; then exit 1; fi
 
 # One store out of the box. Bazaar stays as a backup: hidden from the menu until
 # someone picks it in the store's settings.
@@ -72,13 +84,13 @@ if [[ -f "$SETTINGS" ]]; then
 fi
 
 # Stop the build here if the store or the Control Panel can't start
-python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-store", "/usr/share/freerange-control", "/usr/share/freerange"]; import window, backend, store, control'
+python3 -I -c 'import sys; sys.path[:0] = ["/usr/share/freerange-store", "/usr/share/freerange-control", "/usr/share/freerange-pc", "/usr/share/freerange"]; import window, backend, store, control, pc'
 command -v kcmshell6
 command -v flatpak
-rm -rf /usr/share/freerange{,-store,-control}/__pycache__
+rm -rf /usr/share/freerange{,-store,-control,-pc}/__pycache__
 
-# Everyday apps (photos, PDF, video, office, mail) download by themselves
-systemctl enable freerange-first-apps.timer
+# "Files" is what people call it
+sed -i -e 's/^Name=.*/Name=Files/' -e '/^Name\[/d' -e 's/^GenericName=.*/GenericName=File Explorer/' -e '/^GenericName\[/d' /usr/share/applications/org.kde.dolphin.desktop
 
 # Settings people coming from Windows expect. All can be changed in Settings.
 preset() {
@@ -90,6 +102,31 @@ preset kcminputrc  Keyboard        NumLock        0              # Num Lock on
 preset kdeglobals  KDE             SingleClick    false          # double-click opens
 preset kwinrc      Effect-overview BorderActivate 9              # no surprise in the top left corner
 preset ksmserverrc General         loginMode      emptySession   # start clean after a restart
+
+# One look everywhere: smaller type and tighter buttons shrink every window's
+# header, buttons and footer, not just our own apps.
+F="-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+preset kdeglobals General font                 "Inter,9,$F"
+preset kdeglobals General menuFont             "Inter,9,$F"
+preset kdeglobals General toolBarFont          "Inter,9,$F"
+preset kdeglobals General smallestReadableFont "Inter,8,$F"
+preset kdeglobals WM      activeFont           "Inter,9,$F"
+preset kdeglobals General fixed                "Noto Sans Mono,9,$F"
+preset kdeglobals KDE     ShowIconsOnPushButtons false
+preset kdeglobals KDE     AnimationDurationFactor 0.6
+preset kdeglobals Icons   Theme                FreeRange
+preset kdeglobals "Toolbar style" ToolButtonStyleOtherToolbars NoText
+preset kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae.v2
+preset kwinrc org.kde.kdecoration2 theme   __aurorae__svg__FreeRange
+preset kwinrc org.kde.kdecoration2 ButtonsOnLeft  M
+preset kwinrc org.kde.kdecoration2 ButtonsOnRight IAX
+preset breezerc Common OutlineIntensity OutlineLow
+preset breezerc Style  MenuOpacity 100
+preset dolphinrc General ShowFullPathInTitlebar false
+preset dolphinrc General RememberOpenedTabs     false
+preset dolphinrc General ShowStatusBar          FullWidth
+preset dolphinrc IconsMode PreviewSize          64
+preset baloofilerc General "only basic indexing" true        # quicker first days
 
 # No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
 rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \
@@ -108,13 +145,7 @@ EOF
 
 # Icons on the desktop
 mkdir -p /etc/skel/Desktop
-cat > "/etc/skel/Desktop/1-computer.desktop" <<'EOF'
-[Desktop Entry]
-Type=Link
-Name=My PC
-Icon=freerange-computer
-URL[$e]=file://$HOME
-EOF
+ln -sf /usr/share/applications/freerange-pc.desktop /etc/skel/Desktop/1-computer.desktop
 cat > "/etc/skel/Desktop/2-network.desktop" <<'EOF'
 [Desktop Entry]
 Type=Link
@@ -147,3 +178,13 @@ sed -i -E \
 
 # Let the desktop find the new menu icon
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+gtk-update-icon-cache -f /usr/share/icons/FreeRange || true
+
+# Startup: our logo instead of scrolling text. The startup image has to be made
+# again to carry it, the same way Bazzite makes theirs.
+sed -i -e 's/^Theme=.*/Theme=freerange/' /usr/share/plymouth/plymouthd.defaults
+plymouth-set-default-theme freerange
+KERNEL="$(ls /usr/lib/modules | sort -V | tail -1)"
+DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$KERNEL" --reproducible --add fido2 -f "/usr/lib/modules/$KERNEL/initramfs.img"
+chmod 0600 "/usr/lib/modules/$KERNEL/initramfs.img"
+lsinitrd "/usr/lib/modules/$KERNEL/initramfs.img" | grep -q themes/freerange/watermark.png

@@ -5,9 +5,14 @@ import pwd
 import re
 from pathlib import Path
 
-icon = Path(os.environ.get("FR_HOME", Path.home())) / "Desktop" / "1-computer.desktop"
+home = Path(os.environ.get("FR_HOME", Path.home()))
+shared = Path("/usr/share/applications/freerange-pc.desktop")
+mine = home / ".local/share/applications/freerange-pc.desktop"
+icon = home / "Desktop/1-computer.desktop"
 first = os.environ.get("FR_NAME", pwd.getpwuid(os.getuid()).pw_gecos).split(",")[0].split()
-if icon.exists() and first:
-    text = icon.read_text()
-    # Only while it still has the name we gave it
-    icon.write_text(re.sub(r"^Name=My PC$", lambda _: f"Name={first[0]}'s PC", text, flags=re.M))
+if first and not mine.exists() and shared.exists():
+    mine.parent.mkdir(parents=True, exist_ok=True)
+    mine.write_text(re.sub(r"^Name=.*$", lambda _: f"Name={first[0]}'s PC", shared.read_text(), count=1, flags=re.M))
+    if icon.is_symlink():
+        icon.unlink()
+        icon.symlink_to(mine)

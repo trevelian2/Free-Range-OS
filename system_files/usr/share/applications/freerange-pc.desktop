@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=My PC
+Comment=Your folders and drives
+Exec=freerange-pc
+Icon=freerange-computer
+Categories=System;
+Keywords=computer;drives;disk;files;folders;usb;
+StartupNotify=true
+StartupWMClass=freerange-pc
