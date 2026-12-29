@@ -5,7 +5,7 @@ name: 3. Take pictures of a test version
 on:
   push:
     branches: [next]
-    paths-ignore: ['installer/**', 'tests/install.py', '.github/workflows/test-installer.yml', '**/README.md']
+    paths-ignore: ['installer/**', 'tests/install.py', 'tests/.run', '.github/workflows/test-installer.yml', '**/README.md']
 
 concurrency:
   group: preview

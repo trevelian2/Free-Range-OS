@@ -5,7 +5,7 @@ name: 4. Try the installer on a virtual PC
 on:
   push:
     branches: [next]
-    paths: ['installer/**', 'tests/install.py', '.github/workflows/test-installer.yml']
+    paths: ['installer/**', 'tests/install.py', 'tests/.run', '.github/workflows/test-installer.yml']
   workflow_dispatch:
 
 concurrency:
