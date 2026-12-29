@@ -249,7 +249,7 @@ done
 # Our name. ID stays "bazzite" on purpose: the installer and update tools use it.
 sed -i -E \
     -e 's/^NAME=.*/NAME="Free Range OS"/' \
-    -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Free Range OS (prototype, based on Bazzite)"/' \
+    -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Free Range OS"/' \
     /usr/lib/os-release
 
 # Let the desktop find the new menu icon

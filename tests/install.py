@@ -16,15 +16,17 @@ ISO, OUT, KIND = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 OUT.mkdir(parents=True, exist_ok=True)
 DISK, SOCK = f"/var/tmp/{KIND}.qcow2", f"/tmp/{KIND}.sock"
 subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", DISK, "64G"], check=True)
-cmd = ["qemu-system-x86_64", "-machine", "q35,accel=kvm", "-cpu", "host", "-smp", "4", "-m", "6G", "-display", "none",
+cmd = ["qemu-system-x86_64", "-machine", "q35,accel=kvm", "-cpu", "host", "-smp", "4", "-m", "6G", "-display", "none", "-no-shutdown",
        "-device", "VGA,xres=1280,yres=800,edid=on", "-device", "virtio-net-pci,netdev=n", "-netdev", "user,id=n",
        "-device", "ich9-ahci,id=a", "-drive", f"file={DISK},if=none,id=d,cache=unsafe", "-device", "ide-hd,drive=d,bus=a.0,bootindex=0",
        "-drive", f"file={ISO},if=none,id=c,media=cdrom,readonly=on", "-device", "ide-cd,drive=c,bus=a.1,bootindex=1",
        "-qmp", f"unix:{SOCK},server=on,wait=off", "-serial", f"file:{OUT}/{KIND}-serial.txt"]
 # Send the system's own log out of the virtual PC, without changing the disc
 import base64
-UNITS = {"systemd.extra-unit.testlog.service": "[Unit]\nDefaultDependencies=no\nAfter=systemd-journald.service\n[Service]\nExecStart=/bin/sh -c 'exec journalctl -f -n all -o short-monotonic > /dev/ttyS0'\n",
-         "systemd.unit-dropin.sysinit.target": "[Unit]\nWants=testlog.service\n"}
+UNITS = {"systemd.extra-unit.testlog.service": "[Unit]\nDefaultDependencies=no\nAfter=systemd-journald.service\n[Service]\nExecStart=/bin/sh -c 'exec journalctl -f -n all -o short-monotonic | grep --line-buffered -v audit > /dev/ttyS0'\n",
+         "systemd.extra-unit.testlog2.service": "[Service]\nExecStart=/bin/sh -c 'exec tail -F /run/freerange-install.log > /dev/ttyS0'\n",
+         "systemd.unit-dropin.sysinit.target": "[Unit]\nWants=testlog.service\n",
+         "systemd.unit-dropin.graphical.target": "[Unit]\nWants=testlog2.service\n"}
 for name, text in UNITS.items():
     cmd += ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}={base64.b64encode(text.encode()).decode()}"]
 if KIND == "uefi":
@@ -89,7 +91,7 @@ def film(prefix, seconds, stop=None, every=.4):
     while time.time() < end:
         im = look()
         small = im.resize((160, 100))
-        if last is None or small.size != last.size or max(x[1] for x in ImageChops.difference(small, last).getextrema()) > 24:
+        if last is None or ImageChops.difference(small, last).resize((16, 10)).tobytes().count(0) < 440:
             n += 1
             if n < 60:
                 im.resize((im.width // 2, im.height // 2)).save(OUT / f"{KIND}-{prefix}-{n:02d}-{time.time() - began:05.0f}s.png")
@@ -128,17 +130,23 @@ while "RESET" not in events and "SHUTDOWN" not in events:
         give_up("install took too long")
 print(f"install took {time.time() - start:.0f}s")
 began = time.time()
-box = lambda im: False
-film("d-startup", 100)
+signin = lambda im: im.size[0] >= 1000 and sum(im.getpixel((im.width // 2, 60))) > 60
+if not film("d-startup", 300, signin):
+    give_up("sign-in never appeared")
+print(f"sign-in after {time.time() - began:.0f}s")
+time.sleep(4)
 picture("e-signin")
-words("sesame"); key("ret")
-film("f-desktop", 60)
+words("sesame"); picture("e-typed"); key("ret")
+film("f-desktop", 45)
 picture("g-desktop"); key("meta_l"); time.sleep(4)
-picture("g-start")
-key("esc"); time.sleep(1); do("system_powerdown"); time.sleep(3); picture("h-power")
-do("system_powerdown")
-try:
-    vm.wait(60)
-except subprocess.TimeoutExpired:
-    vm.kill()
+picture("g-start"); words("control"); time.sleep(3); picture("g-search"); key("ret"); time.sleep(12)
+picture("g-control"); key("alt", "f4"); time.sleep(2)
+key("meta_l", "e"); time.sleep(10); picture("g-files")
+do("system_powerdown"); time.sleep(8); picture("h-power")
+for _ in range(20):
+    time.sleep(2)
+    if "SHUTDOWN" in events or do("query-status")["return"]["status"] == "shutdown":
+        break
+time.sleep(3)
+vm.kill()
 print("done", events[-6:])

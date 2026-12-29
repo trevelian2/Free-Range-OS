@@ -37,7 +37,12 @@ def written(disk):
 def watch(disk, done):
     """Real progress: how much has reached the drive, out of the whole OS."""
     first, began, best = written(disk), time.monotonic(), 0.0
+    noted = 0
     while not done.wait(0.7):
+        if time.monotonic() - noted > 10:
+            noted = time.monotonic()
+            busy = subprocess.run(["ps", "-eo", "pcpu,comm", "--sort=-pcpu", "--no-headers"], capture_output=True, text=True).stdout.split("\n")[:3]
+            print(f"{noted - began:.0f}s: {(written(disk) - first) >> 20} MB on the drive; {busy}", file=LOG)
         part = min((written(disk) - first) / WHOLE, 1)
         best = max(best, part)
         spent = time.monotonic() - began
@@ -97,10 +102,10 @@ def main():
             os.setxattr(note, "security.selinux", ETC)
         except OSError as e:
             print("label:", e, file=LOG)
-        # No menu flash at startup: go straight to our logo. Holding Shift or Esc still shows it.
+        # No menu flash at startup: go straight to our logo. Esc in the first second still shows it.
         extra = MOUNT / "boot/grub2/custom.cfg"
         if extra.parent.is_dir():
-            extra.write_text('set timeout_style=hidden\nset timeout=0\nif keystatus --shift; then\n  set timeout=30\n  set timeout_style=menu\nfi\n')
+            extra.write_text('set timeout_style=hidden\nset timeout=1\n')
     finally:
         run("sync")
         run("umount", str(MOUNT))

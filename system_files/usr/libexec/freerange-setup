@@ -34,5 +34,7 @@ if re.fullmatch(r"[a-z]{2,8}", keys) and keys != "us":
         f'Section "InputClass"\n    Identifier "system-keyboard"\n    MatchIsKeyboard "on"\n    Option "XkbLayout" "{keys}"\nEndSection\n')
     for conf in ("/etc/xdg/kxkbrc", "/etc/vconsole.conf"):
         Path(conf).write_text(f"[Layout]\nLayoutList={keys}\nUse=true\n" if conf.endswith("rc") else f"KEYMAP={keys}\nXKBLAYOUT={keys}\n")
-attempt("labels", "restorecon", "-F", "/etc/hostname", "/etc/localtime", "/etc/X11/xorg.conf.d/00-keyboard.conf", "/etc/xdg/kxkbrc", "/etc/vconsole.conf")
+for f in ("/etc/hostname", "/etc/localtime", "/etc/X11/xorg.conf.d/00-keyboard.conf", "/etc/xdg/kxkbrc", "/etc/vconsole.conf"):
+    if Path(f).exists():
+        attempt("label", "restorecon", "-F", f)
 note.unlink()

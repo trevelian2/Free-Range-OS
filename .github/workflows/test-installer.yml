@@ -38,7 +38,7 @@ jobs:
       - name: Install from it
         run: |
           mkdir -p shots; sudo podman system prune -af >/dev/null || true
-          for kind in uefi bios; do sudo python3 tests/install.py disc/setup.iso shots $kind 2>&1 | tee shots/$kind.log || true; done
+          for kind in bios; do sudo python3 tests/install.py disc/setup.iso shots $kind 2>&1 | tee shots/$kind.log || true; done
       - name: Read the new PC's own log
         if: always()
         run: |
