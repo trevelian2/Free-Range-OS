@@ -10,7 +10,8 @@ echo 'setup ALL=(root) NOPASSWD: /usr/libexec/freerange-install, /usr/bin/system
 chmod 440 /etc/sudoers.d/setup
 systemctl enable freerange-installer.service
 systemctl set-default graphical.target
-systemctl mask getty@tty1.service autovt@.service systemd-firstboot.service bootc-fetch-apply-updates.timer \
+rm -f /etc/systemd/system/autovt@.service
+systemctl mask getty@.service kmsconvt@.service autovt@.service systemd-firstboot.service bootc-fetch-apply-updates.timer \
     bootloader-update.service systemd-oomd.service sshd.service rpm-ostree-countme.timer || true
 mkdir -p /etc/systemd/logind.conf.d /usr/lib/containers/storage /run/freerange-os
 printf '[Login]\nNAutoVTs=0\nReserveVT=0\nHandleLidSwitch=ignore\nIdleAction=ignore\n' > /etc/systemd/logind.conf.d/10-setup.conf

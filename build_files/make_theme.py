@@ -135,6 +135,18 @@ for f in range(30):
     im = im.resize((SIZE, SIZE), Image.LANCZOS)
     im.save(boot / f"throbber-{f + 1:04d}.png")
     im.save(boot / f"animation-{f + 1:04d}.png")
+# The drive-password question needs these three, and without them the whole
+# startup screen falls back to plain text
+def small(name, w, h, paint):
+    im = Image.new("RGBA", (w * 4, h * 4))
+    paint(ImageDraw.Draw(im))
+    im.resize((w, h), Image.LANCZOS).save(boot / name)
+
+
+small("entry.png", 300, 38, lambda d: d.rounded_rectangle((2, 2, 1197, 149), 22, fill=(24, 40, 44, 255), outline=(120, 140, 142, 255), width=4))
+small("bullet.png", 10, 10, lambda d: d.ellipse((6, 6, 33, 33), fill=(255, 255, 255, 255)))
+small("lock.png", 28, 32, lambda d: (d.arc((28, 8, 84, 84), 180, 360, fill=(255, 255, 255, 230), width=10),
+                                     d.rounded_rectangle((12, 50, 100, 120), 12, fill=(255, 255, 255, 230))))
 (boot / "freerange.plymouth").write_text("""[Plymouth Theme]
 Name=Free Range
 Description=Logo and a quiet spinner

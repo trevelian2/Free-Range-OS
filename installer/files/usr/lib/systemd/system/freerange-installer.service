@@ -2,7 +2,6 @@
 Description=Free Range OS setup
 After=systemd-user-sessions.service plymouth-start.service systemd-logind.service dbus.socket usr-lib-containers-storage.mount
 Wants=dbus.socket systemd-logind.service
-Conflicts=getty@tty1.service
 
 [Service]
 User=setup

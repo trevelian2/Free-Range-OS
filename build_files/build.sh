@@ -215,6 +215,9 @@ Prepend=$BROWSER;org.kde.dolphin.desktop;freerange-store.desktop;steam.desktop;f
 IgnoreDefaults=true
 EOF
 
+# Only the folders people know, no Templates, Public or Projects
+if [[ -f /etc/xdg/user-dirs.defaults ]]; then sed -i -E '/^(TEMPLATES|PUBLICSHARE|PROJECTS)=/d' /etc/xdg/user-dirs.defaults; fi
+
 # Icons on the desktop
 mkdir -p /etc/skel/Desktop
 sed /^NoDisplay=/d /usr/share/applications/freerange-pc.desktop > /etc/skel/Desktop/1-computer.desktop
@@ -262,4 +265,4 @@ mkdir -p "$(realpath -m /root)"
 DRACUT_NO_XATTR=1 dracut --no-hostonly --kver "$KERNEL" --reproducible --add fido2 -f "/usr/lib/modules/$KERNEL/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KERNEL/initramfs.img"
 lsinitrd "/usr/lib/modules/$KERNEL/initramfs.img" > /tmp/startup.txt
-grep -q themes/freerange/watermark.png /tmp/startup.txt
+for f in watermark lock entry bullet throbber-0001; do grep -q "themes/freerange/$f.png" /tmp/startup.txt; done

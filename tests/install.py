@@ -21,6 +21,12 @@ cmd = ["qemu-system-x86_64", "-machine", "q35,accel=kvm", "-cpu", "host", "-smp"
        "-device", "ich9-ahci,id=a", "-drive", f"file={DISK},if=none,id=d,cache=unsafe", "-device", "ide-hd,drive=d,bus=a.0,bootindex=0",
        "-drive", f"file={ISO},if=none,id=c,media=cdrom,readonly=on", "-device", "ide-cd,drive=c,bus=a.1,bootindex=1",
        "-qmp", f"unix:{SOCK},server=on,wait=off", "-serial", f"file:{OUT}/{KIND}-serial.txt"]
+# Send the system's own log out of the virtual PC, without changing the disc
+import base64
+UNITS = {"systemd.extra-unit.testlog.service": "[Unit]\nDefaultDependencies=no\nAfter=systemd-journald.service\n[Service]\nExecStart=/bin/sh -c 'exec journalctl -f -n all -o short-monotonic > /dev/ttyS0'\n",
+         "systemd.unit-dropin.sysinit.target": "[Unit]\nWants=testlog.service\n"}
+for name, text in UNITS.items():
+    cmd += ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}={base64.b64encode(text.encode()).decode()}"]
 if KIND == "uefi":
     code = next(p for p in ("/usr/share/OVMF/OVMF_CODE_4M.fd", "/usr/share/OVMF/OVMF_CODE.fd") if os.path.exists(p))
     shutil.copy(code.replace("CODE", "VARS"), "/tmp/vars.fd")
