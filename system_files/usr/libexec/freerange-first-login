@@ -72,12 +72,13 @@ if not tidy.exists() and "FR_HOME" not in os.environ:
         time.sleep(.5)
         text = conf.read_text() if conf.exists() else ""
         tray = re.search(r"^\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\]\n(?:[^\[].*\n)*plugin=org\.kde\.plasma\.systemtray$", text, re.M)
-        if not tray or f"[Containments][{tray[1]}][Applets][{tray[2]}][General]" not in text:
+        if not tray:
             continue
+        subprocess.run(["systemctl", "--user", "stop", "plasma-plasmashell.service"])
         for key, items in (("hiddenItems", HIDE), ("shownItems", SHOW)):
             subprocess.run(["kwriteconfig6", "--file", str(conf), "--group", "Containments", "--group", tray[1], "--group", "Applets",
                             "--group", tray[2], "--group", "General", "--key", key, ",".join(items)])
         tidy.parent.mkdir(parents=True, exist_ok=True)
         tidy.touch()
-        subprocess.run(["systemctl", "--user", "try-restart", "plasma-plasmashell.service"])
+        subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell.service"])
         break

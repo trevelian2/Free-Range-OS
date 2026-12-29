@@ -39,6 +39,8 @@ PlasmoidItem {
     readonly property Kicker.RunnerModel runnerModel: Kicker.RunnerModel {
         appletInterface: start
         mergeResults: true
+        // Apps, files and sums. Not every keyboard shortcut in the system.
+        runners: ["krunner_services", "baloosearch", "calculator", "unitconverter"]
         favoritesModel: start.rootModel.favoritesModel
     }
     readonly property Kicker.SystemModel systemModel: Kicker.SystemModel {}
