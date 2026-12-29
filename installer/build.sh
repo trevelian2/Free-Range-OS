@@ -29,8 +29,8 @@ cat > "$WORK/make.sh" <<'M'
 set -euxo pipefail
 dnf -yq install squashfs-tools xorriso dosfstools mtools grub2-tools grub2-tools-extra grub2-pc-modules grub2-efi-x64-cdboot shim-x64 >/dev/null
 cd /work
-mksquashfs /rootfs iso/LiveOS/squashfs.img -noappend -no-progress -comp zstd -Xcompression-level 15 -e sysroot/ostree
-mksquashfs store iso/LiveOS/os.img -noappend -no-progress -comp zstd -Xcompression-level 15
+mksquashfs /rootfs iso/LiveOS/squashfs.img -noappend -no-progress -comp zstd -Xcompression-level $LEVEL -e sysroot/ostree
+mksquashfs store iso/LiveOS/os.img -noappend -no-progress -comp zstd -Xcompression-level $LEVEL
 cp /rootfs/usr/lib/modules/*/vmlinuz iso/images/pxeboot/vmlinuz
 cp /rootfs/usr/lib/modules/*/initramfs.img iso/images/pxeboot/initrd.img
 # Starting up on newer PCs (UEFI, works with Secure Boot)
@@ -52,7 +52,8 @@ xorriso -as mkisofs -o /out/disc.iso -R -J -V FREERANGE -iso-level 3 \
     -eltorito-alt-boot -e '--interval:appended_partition_2:all::' -no-emul-boot iso
 ls -lh iso/LiveOS iso/images/pxeboot /out
 M
-podman run --rm --privileged --security-opt label=disable --mount type=image,source=localhost/setup-disc,dst=/rootfs \
+podman run --rm --privileged --security-opt label=disable -e "LEVEL=${LEVEL:-15}" --mount type=image,source=localhost/setup-disc,dst=/rootfs \
     -v "$WORK:/work" -v "$(dirname "$OUT"):/out" quay.io/fedora/fedora:latest bash /work/make.sh
 mv "$(dirname "$OUT")/disc.iso" "$OUT" 2>/dev/null || true
-rm -rf "$WORK"
+umount "$WORK/store/overlay" 2>/dev/null || true
+rm -rf "$WORK" || true

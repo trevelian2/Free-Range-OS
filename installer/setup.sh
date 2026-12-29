@@ -25,4 +25,5 @@ plymouth-set-default-theme freerange
 sed -i -e 's/^NAME=.*/NAME="Free Range OS Setup"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Free Range OS Setup"/' /usr/lib/os-release
 KERNEL=$(ls /usr/lib/modules | head -1)
 DRACUT_NO_XATTR=1 dracut --force --zstd --no-hostonly --reproducible --add "plymouth dmsquash-live" \
+    --omit-drivers "nouveau amdgpu radeon i915 xe" \
     "/usr/lib/modules/$KERNEL/initramfs.img" "$KERNEL"

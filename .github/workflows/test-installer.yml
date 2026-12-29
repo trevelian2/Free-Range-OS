@@ -33,7 +33,7 @@ jobs:
           OS="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/free-range-os"
           echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
           sudo podman pull -q "$OS:test"
-          sudo installer/build.sh "$OS:test" "$OS:latest" "$PWD/disc/setup.iso" 2>&1 | tee build.log | tail -300
+          sudo LEVEL=2 installer/build.sh "$OS:test" "$OS:latest" "$PWD/disc/setup.iso" 2>&1 | tee build.log | tail -300
           ls -lh disc; df -h /
       - name: Install from it
         run: |
