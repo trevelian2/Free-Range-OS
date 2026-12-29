@@ -23,6 +23,11 @@ jobs:
           sed -i "s#__IMAGE__#$IMAGE#" disk_config/iso.toml
           grep -F "$IMAGE" disk_config/iso.toml
 
+      # Ubuntu 26.04 blocks the installer tool from mounting its work folders.
+      # This only affects GitHub's temporary build machine, never the OS.
+      - name: Let the installer tool do its job
+        run: sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict || true
+
       - name: Get the OS
         run: |
           sudo rm -rf /var/lib/containers/storage
