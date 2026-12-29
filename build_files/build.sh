@@ -52,6 +52,9 @@ rsvg-convert -w 200 -h 200 /ctx/art/freerange-menu.svg -o /usr/share/plymouth/th
 # Sign-in and lock screens
 systemctl disable plasmalogin.service || true
 systemctl enable --force sddm.service
+chmod 755 /usr/libexec/freerange-setup
+systemctl enable freerange-setup.service
+touch /etc/plasma-setup-done             # our installer already asked
 rm -f /etc/sddm.conf
 if [[ -f /etc/xdg/kscreenlockerrc ]]; then
     sed -i -E "s#^(Preview)?Image=.*#\\1Image=$WALLS/contents/images/3840x2160.jpg#" /etc/xdg/kscreenlockerrc

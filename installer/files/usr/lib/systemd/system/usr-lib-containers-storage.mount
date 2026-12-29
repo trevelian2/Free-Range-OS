@@ -1,0 +1,9 @@
+[Unit]
+Description=The OS to install
+[Mount]
+What=/run/initramfs/live/LiveOS/os.img
+Where=/usr/lib/containers/storage
+Type=squashfs
+Options=ro,loop
+[Install]
+WantedBy=local-fs.target

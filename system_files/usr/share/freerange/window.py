@@ -76,7 +76,7 @@ class Page(QWebEnginePage):
         return None
 
 
-def run(name, title, page_file, make_worker, message="", size=(1280, 820), smallest=(760, 520), web_pictures=False, desktop=""):
+def run(name, title, page_file, make_worker, message="", size=(1280, 820), smallest=(760, 520), web_pictures=False, desktop="", full_screen=False):
     # Mesa's "which graphics card" helper crashes on machines without one
     os.environ.setdefault("NODEVICE_SELECT", "1")
     qt = QApplication(sys.argv[:1])
@@ -126,7 +126,7 @@ def run(name, title, page_file, make_worker, message="", size=(1280, 820), small
     view.resize(*size)
     view.setMinimumSize(*smallest)
     page.load(home)
-    view.show()
+    view.showFullScreen() if full_screen else view.show()
 
     QLocalServer.removeServer(name)
     server = QLocalServer()

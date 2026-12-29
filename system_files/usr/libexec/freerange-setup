@@ -1,0 +1,38 @@
+#!/usr/bin/python3 -I
+"""First startup: makes the account and settings chosen in the installer."""
+import json
+import re
+import subprocess
+from pathlib import Path
+
+note = Path("/etc/freerange-setup.json")
+want = json.loads(note.read_text())
+
+
+def attempt(what, *args, **kw):
+    r = subprocess.run(args, capture_output=True, text=True, **kw)
+    if r.returncode:
+        print(f"{what}: {r.stderr.strip()}")
+    return r.returncode == 0
+
+
+login = want["login"]
+if subprocess.run(["id", login], capture_output=True).returncode:
+    if not attempt("account", "useradd", "-m", "-G", "wheel", "-c", want["name"], login):
+        raise SystemExit(1)                 # try again next time
+attempt("password", "chpasswd", "-e", input=f"{login}:{want['secret']}\n")
+
+Path("/etc/hostname").write_text(want["pc"] + "\n")
+attempt("name", "hostname", want["pc"])
+zone = want["timezone"]
+if re.fullmatch(r"[A-Za-z0-9_+/-]+", zone) and (Path("/usr/share/zoneinfo") / zone).is_file():
+    attempt("time zone", "ln", "-sfn", f"../usr/share/zoneinfo/{zone}", "/etc/localtime")
+keys = want["keyboard"]
+if re.fullmatch(r"[a-z]{2,8}", keys) and keys != "us":
+    Path("/etc/X11/xorg.conf.d").mkdir(parents=True, exist_ok=True)
+    Path("/etc/X11/xorg.conf.d/00-keyboard.conf").write_text(
+        f'Section "InputClass"\n    Identifier "system-keyboard"\n    MatchIsKeyboard "on"\n    Option "XkbLayout" "{keys}"\nEndSection\n')
+    for conf in ("/etc/xdg/kxkbrc", "/etc/vconsole.conf"):
+        Path(conf).write_text(f"[Layout]\nLayoutList={keys}\nUse=true\n" if conf.endswith("rc") else f"KEYMAP={keys}\nXKBLAYOUT={keys}\n")
+attempt("labels", "restorecon", "-F", "/etc/hostname", "/etc/localtime", "/etc/X11/xorg.conf.d/00-keyboard.conf", "/etc/xdg/kxkbrc", "/etc/vconsole.conf")
+note.unlink()
