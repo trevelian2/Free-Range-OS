@@ -10,7 +10,7 @@ PlasmoidItem {
     // Never shown: the popup below is our own window. Plasma needs one to exist
     // before it gives the taskbar button its size.
     fullRepresentation: Item { implicitWidth: 1; implicitHeight: 1 }
-    onExpandedChanged: if (expanded) expanded = false
+    activationTogglesExpanded: false
     toolTipMainText: calendar.visible ? "" : Qt.formatDate(now, "dddd, MMMM d, yyyy")
     toolTipSubText: ""
 
@@ -26,7 +26,6 @@ PlasmoidItem {
         onTriggered: { clock.now = new Date(); interval = 60000 - (Date.now() % 60000) + 20 }
     }
 
-    Component.onCompleted: Plasmoid.activationTogglesExpanded = false
     Connections {
         target: Plasmoid
         function onActivated() { calendar.visible ? calendar.close() : calendar.open() }

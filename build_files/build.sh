@@ -182,12 +182,19 @@ preset dolphinrc IconsMode PreviewSize          64
 preset baloofilerc General "only basic indexing" true        # quicker first days
 
 # Window titles say what is open, under the names our menu uses
-TITLES=$(rpm -ql aurorae | grep '\.qml$' | xargs -r grep -l 'client\.caption' || true)
-echo "title files: $TITLES"
-for f in $TITLES; do
-    sed -i 's/\(text: *\)\(decoration\.client\.caption\)/\1\2.replace(\/ [\\u2014\\u2013-] Dolphin$\/, "").replace(\/KWrite$\/, "Notes").replace(\/Gwenview$\/, "Photos").replace(\/Okular$\/, "PDF Reader").replace(\/Elisa$\/, "Music").replace(\/Mozilla Thunderbird$\/, "Mail").replace(\/Mozilla Firefox$\/, "Web").replace(\/KolourPaint$\/, "Paint")/' "$f"
-    grep -n 'client.caption' "$f"
-done
+python3 /ctx/names.py /usr/share/locale/en/LC_MESSAGES
+
+# The store's list of apps, so its first visit doesn't wait for a download
+if curl -fsSL --retry 3 --max-time 120 https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz -o /tmp/apps.xml.gz; then
+    HOME=/tmp python3 -c '
+import sys, gzip, json
+sys.path.insert(0, "/usr/share/freerange-store"); sys.dont_write_bytecode = True
+import backend
+with gzip.open("/tmp/apps.xml.gz") as f: apps = backend.parse(f)
+assert len(apps) > 1000, len(apps)
+with gzip.open("/usr/share/freerange-store/apps.json.gz", "wt") as f: json.dump(apps, f)
+print("store apps:", len(apps))'
+fi
 
 # No Bazzite Portal: don't open it at sign-in, and keep it out of the menu
 rm -f /etc/skel/.config/autostart/bazzite-portal.desktop \

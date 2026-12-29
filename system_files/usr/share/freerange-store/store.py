@@ -34,4 +34,4 @@ def app_from(args):
 
 def main():
     return window.run("freerange-store", "Free Range Store", Path(__file__).resolve().parent / "index.html",
-                      backend.Store, app_from(sys.argv[1:]), web_pictures=True)
+                      backend.Store, app_from(sys.argv[1:]), size=(1200, 760), web_pictures=True)

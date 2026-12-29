@@ -7,8 +7,8 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FOLDERS = (("Desktop", "DESKTOP", "folder-desktop"), ("Documents", "DOCUMENTS", "folder-documents"), ("Downloads", "DOWNLOAD", "folder-download"),
-           ("Music", "MUSIC", "folder-music"), ("Pictures", "PICTURES", "folder-pictures"), ("Videos", "VIDEOS", "folder-videos"))
+FOLDERS = (("Desktop", "DESKTOP", "folder"), ("Documents", "DOCUMENTS", "folder"), ("Downloads", "DOWNLOAD", "folder"),
+           ("Pictures", "PICTURES", "folder"), ("Music", "MUSIC", "folder"), ("Videos", "VIDEOS", "folder"))
 SYSTEM = re.compile(r"^/(boot|sysroot|usr|etc|ostree|var|run/(?!media)|home)?(/|$)|^\[SWAP\]$")
 
 
