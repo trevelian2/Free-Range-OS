@@ -1,0 +1,33 @@
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1000 pid=93 comm="/usr/libexec/kactivitymanagerd" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1000 pid=97 comm="/usr/libexec/xdg-desktop-portal" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1000 pid=97 comm="/usr/libexec/xdg-desktop-portal" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1000 pid=97 comm="/usr/libexec/xdg-desktop-portal" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1000 pid=97 comm="/usr/libexec/xdg-desktop-portal" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.9' (uid=1000 pid=142 comm="/usr/libexec/xdg-desktop-portal-gtk" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.11' (uid=1000 pid=142 comm="/usr/libexec/xdg-desktop-portal-gtk" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[167]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=142 comm="/usr/libexec/xdg-desktop-portal-gtk" label="crun (unconfined)")
+dbus-daemon[167]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+
+(/usr/libexec/xdg-desktop-portal:97): xdg-desktop-portal-WARNING **: 07:48:18.129: Failed to connect to PipeWire: Couldn't connect to PipeWire
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.3' (uid=1000 pid=97 comm="/usr/libexec/xdg-desktop-portal" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.18' (uid=1000 pid=194 comm="kded6" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.bluez.obex' requested by ':1.17' (uid=1000 pid=194 comm="kded6" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.bluez.obex'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.kde.kdeconnect' requested by ':1.25' (uid=1000 pid=295 comm="plasmashell --no-respawn" label="plasmashell (enforce)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.kde.kdeconnect'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.freedesktop.Notifications' requested by ':1.27' (uid=1000 pid=321 comm="/usr/bin/kdeconnectd" label="crun (unconfined)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Successfully activated service 'org.freedesktop.Notifications'
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activating service name='org.kde.KSplash' requested by ':1.25' (uid=1000 pid=295 comm="plasmashell --no-respawn" label="plasmashell (enforce)")
+dbus-daemon[73]: [session uid=1000 pid=73 pidfd=5] Activated service 'org.kde.KSplash' failed: Process org.kde.KSplash exited with status 1
+Gdk-Message: 07:49:45.349: Lost connection to Wayland compositor.
+A connection to the bus can't be made

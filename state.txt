@@ -1,0 +1,320 @@
+/var/home/ryan/.local/state/UserFeedback.org.kde.plasmashell:[UserFeedback]
+/var/home/ryan/.local/state/UserFeedback.org.kde.plasmashell:ApplicationStartCount=1
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[$General]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:LastSerial=268
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[ActivityManager]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:switch-to-activity-f9bdaa08-5b86-48f7-8773-ead813a0f91b=205
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[KDE Keyboard Layout Switcher]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Last-Used Keyboard Layout=184
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Next Keyboard Layout=183
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[kmix]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:decrease_microphone_volume=211
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:decrease_volume=207
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:decrease_volume_small=209
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:increase_microphone_volume=210
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:increase_volume=206
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:increase_volume_small=208
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:mic_mute=213
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:mute=212
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:push_to_talk=214
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[ksmserver]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Halt Without Confirmation=220
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Log Out=215
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Log Out Without Confirmation=219
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:LogOut=216
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Reboot=218
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Reboot Without Confirmation=221
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Shut Down=217
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[kwin]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Activate Window Demanding Attention=51
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Cycle Overview=189
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Cycle Overview Opposite=190
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Decrease Opacity=75
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Edit Tiles=193
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Expose=194
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ExposeAll=195
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ExposeClass=196
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ExposeClassCurrentDesktop=197
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Grid View=192
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Increase Opacity=74
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Kill Window=141
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Move Tablet to Next LogicalOutput=185
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveMouseToCenter=143
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveMouseToFocus=142
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveZoomDown=204
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveZoomLeft=201
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveZoomRight=202
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:MoveZoomUp=203
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Overview=191
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Setup Window Shortcut=52
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Show Desktop=140
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch One Desktop Down=182
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch One Desktop Up=181
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch One Desktop to the Left=180
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch One Desktop to the Right=179
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch Window Down=71
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch Window Left=73
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch Window Right=72
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch Window Up=70
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 1=152
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 10=161
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 11=162
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 12=163
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 13=164
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 14=165
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 15=166
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 16=167
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 17=168
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 18=169
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 19=170
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 2=153
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 20=171
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 21=172
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 22=173
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 23=174
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 24=175
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 25=176
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 3=154
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 4=155
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 5=156
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 6=157
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 7=158
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 8=159
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Desktop 9=160
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Next Desktop=177
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Next Screen=134
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Previous Desktop=178
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Previous Screen=135
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 0=126
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 1=127
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 2=128
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 3=129
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 4=130
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 5=131
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 6=132
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen 7=133
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen Above=138
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen Below=139
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen to the Left=137
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Switch to Screen to the Right=136
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Toggle Night Color=187
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Toggle Show Compositing=186
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Toggle Window Raise/Lower=46
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows=144
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows (Reverse)=145
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows Alternative=148
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows Alternative (Reverse)=149
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows of Current Application=146
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows of Current Application (Reverse)=147
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows of Current Application Alternative=150
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Walk Through Windows of Current Application Alternative (Reverse)=151
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Above Other Windows=49
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Below Other Windows=50
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Close=36
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Custom Quick Tile Bottom=80
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Custom Quick Tile Left=77
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Custom Quick Tile Right=78
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Custom Quick Tile Top=79
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Fullscreen=47
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Grow Horizontal=58
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Grow Vertical=60
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Lower=45
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Maximize=37
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Maximize Horizontal=39
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Maximize Vertical=38
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Minimize=41
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Move=42
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Move Center=53
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window No Border=48
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window On All Desktops=76
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Desktop Down=111
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Desktop Up=110
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Desktop to the Left=109
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Desktop to the Right=108
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Screen Down=125
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Screen Up=124
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Screen to the Left=123
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window One Screen to the Right=122
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Operations Menu=35
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Pack Down=57
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Pack Left=55
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Pack Right=54
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Pack Up=56
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Bottom=65
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Bottom Left=67
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Bottom Right=69
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Left=62
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Right=63
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Top=64
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Top Left=66
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Quick Tile Top Right=68
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Raise=44
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Resize=43
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Restore=40
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Shrink Horizontal=59
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window Shrink Vertical=61
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 1=81
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 10=90
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 11=91
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 12=92
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 13=93
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 14=94
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 15=95
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 16=96
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 17=97
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 18=98
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 19=99
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 2=82
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 20=100
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 21=101
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 22=102
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 23=103
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 24=104
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 25=105
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 3=83
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 4=84
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 5=85
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 6=86
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 7=87
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 8=88
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Desktop 9=89
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Next Desktop=106
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Next Screen=120
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Previous Desktop=107
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Previous Screen=121
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 0=112
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 1=113
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 2=114
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 3=115
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 4=116
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 5=117
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 6=118
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Window to Screen 7=119
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:disableInputCapture=188
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:view_actual_size=200
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:view_zoom_in=198
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:view_zoom_out=199
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[mediacontrol]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:mediavolumedown=233
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:mediavolumeup=232
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:nextmedia=223
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:pausemedia=230
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:playmedia=231
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:playpausemedia=222
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:previousmedia=224
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:seekbackwardmedia=226
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:seekbackwardmedialong=228
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:seekforwardmedia=225
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:seekforwardmedialong=227
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:stopmedia=229
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[plasmashell]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:Slideshow Wallpaper Next Image=242
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate application launcher=235
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate next task manager entry=245
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate previous task manager entry=244
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 1=248
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 10=257
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 2=249
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 3=250
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 4=251
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 5=252
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 6=253
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 7=254
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 8=255
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate task manager entry 9=256
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate widget 23=268
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:activate widget 4=243
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:clear history=267
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:clear-history=259
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:clipboard_action=258
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:cycle-panels=239
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:cycleNextAction=263
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:cyclePrevAction=264
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:edit_clipboard=261
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:manage activities=236
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:move active task to left=246
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:move active task to right=247
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:next activity=240
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:previous activity=241
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:repeat_action=260
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:show dashboard=234
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:show-barcode=262
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:show-on-mouse-pos=265
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:switch to next activity=238
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:switch to previous activity=237
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:toggle do not disturb=266
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.dolphin.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=28
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.kcalc.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=9
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.konsole.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:NewTab=2
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:NewWindow=1
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=3
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.krunner.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:RunClipboard=11
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=12
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.kscreen.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ShowOSD=10
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.plasma-systemmonitor.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=8
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:applications=7
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:history=5
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:overview=4
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:processes=6
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.plasma.emojier.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=23
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.screenreader.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:toggleScreenReader=27
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.spectacle.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ActiveWindowScreenShot=15
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:CurrentMonitorScreenShot=14
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:FullScreenScreenShot=13
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:OpenWithoutScreenshot=21
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:RecordRegion=18
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:RecordScreen=19
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:RecordWindow=20
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:RectangularRegionScreenShot=16
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:WindowUnderCursorScreenShot=17
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=22
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][org.kde.touchpadshortcuts.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:DisableTouchpad=25
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:EnableTouchpad=24
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:ToggleTouchpad=26
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:[services][systemsettings.desktop]
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:_launch=34
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:kcm-kscreen=33
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:kcm-lookandfeel=29
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:kcm-powerdevilprofilesconfig=32
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:kcm-screenlocker=31
+/var/home/ryan/.local/state/kglobalshortcutsstaterc:kcm-users=30
+/var/home/ryan/.local/state/kactivitymanagerdstaterc:[main]
+/var/home/ryan/.local/state/kactivitymanagerdstaterc:currentActivity=f9bdaa08-5b86-48f7-8773-ead813a0f91b
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-applicationVersion]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-locale]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-places]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-platform]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-qtVersion]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-screens]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-settings]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-startCount]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[Source-usageTime]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:dataSourceCommonSettings\activeState=true
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:[UserFeedback]
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:ApplicationStartCount=1
+/var/home/ryan/.local/state/UserFeedback.org.kde.dolphin:ApplicationTime=6
+/var/home/ryan/.local/state/plasmashellstaterc:[General]
+/var/home/ryan/.local/state/plasmashellstaterc:SystemInstallDate=2026-12-29
+/var/home/ryan/.local/state/dolphinstaterc:[FilterBar]
+/var/home/ryan/.local/state/dolphinstaterc:caseSensitive=false
+/var/home/ryan/.local/state/dolphinstaterc:filterMode=1
+/var/home/ryan/.local/state/dolphinstaterc:[State]
+/var/home/ryan/.local/state/dolphinstaterc:State=AAAA/wAAAAD9AAAAAwAAAAAAAAC4AAABl/wCAAAAAvsAAAAWAGYAbwBsAGQAZQByAHMARABvAGMAawAAAAAA/////wAAAAAA////+wAAABQAcABsAGEAYwBlAHMARABvAGMAawEAAABJAAABlwAAAFMA////AAAAAQAAAAAAAAAA/AIAAAAB+wAAABAAaQBuAGYAbwBEAG8AYwBrAAAAAAD/////AAAAAAD///8AAAADAAAAAAAAAAD8AQAAAAH7AAAAGAB0AGUAcgBtAGkAbgBhAGwARABvAGMAawAAAAAA/////wAAAAAA////AAACHAAAAZcAAAAEAAAABAAAAAgAAAAI/AAAAAEAAAACAAAAAQAAABYAbQBhAGkAbgBUAG8AbwBsAEIAYQByAQAAAAD/////AAAAAAAAAAA=

@@ -1,0 +1,2 @@
+[611:654:1229/074912.810609:ERROR:../../../src/3rdparty/chromium/content/browser/zygote_host/zygote_host_impl_linux.cc:283] Failed to adjust OOM score of renderer with pid 655: Permission denied (13)
+Terminated                 /usr/bin/python3 -I -X faulthandler -c "import sys; sys.path[:0] = ['/usr/share/$1', '/usr/share/freerange']; import $2; sys.exit($2.main())"
